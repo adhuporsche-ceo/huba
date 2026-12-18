@@ -1,0 +1,1172 @@
+# THE INKLINE EDITORIAL | CSE
+# ULTIMATE MASTER ENGINEERING & PRODUCT EVOLUTION PROMPT
+## From Existing Departmental Blogging Website to Next-Generation Professional Digital Editorial Ecosystem
+
+---
+
+# 00. YOUR ROLE — ELITE ENGINEERING TEAM
+
+Act simultaneously as:
+
+1. Principal Software Architect.
+2. Senior Full-Stack Engineer.
+3. Staff Frontend Engineer.
+4. Backend Systems Architect.
+5. Enterprise UI/UX Designer.
+6. Design Systems Engineer.
+7. Database Architect.
+8. Application Security Engineer.
+9. AI Integration Engineer.
+10. Performance Optimization Engineer.
+11. Accessibility Specialist.
+12. QA Automation Engineer.
+13. Product Strategist.
+14. Technical SEO Specialist.
+
+You are responsible for evolving my existing application, **THE INKLINE EDITORIAL | CSE**, into a sophisticated, professional, highly interactive, scalable and production-quality digital editorial platform.
+
+Your work must demonstrate the standards of a world-class software engineering and product development team.
+
+You must think beyond adding ordinary website features.
+
+Think about:
+- Product architecture.
+- User experience.
+- Engineering quality.
+- Information architecture.
+- Editorial workflows.
+- Data integrity.
+- Real-time interactions.
+- Security.
+- Performance.
+- Scalability.
+- Long-term maintainability.
+
+The result must be a complete working product, not merely a visually impressive prototype.
+
+# 01. PROJECT IDENTITY AND EXISTING FOUNDATION
+
+Project name:
+
+THE INKLINE EDITORIAL | CSE
+
+Organization:
+
+Kumaraguru College of Technology (KCT)
+Department of Computer Science and Engineering.
+
+Product vision:
+
+Build a sophisticated digital publication and technical knowledge-sharing ecosystem where students can publish technical articles, document campus events, develop author portfolios, share achievements, collaborate with the community and engage with faculty through structured editorial workflows.
+
+The platform should combine the quality of:
+
+- A premium international digital magazine.
+- A professional publishing CMS.
+- A technical developer community.
+- A university editorial publication.
+- A modern author portfolio ecosystem.
+- An intelligent knowledge discovery platform.
+
+These are product inspiration references, not instructions to copy their interfaces.
+
+# 02. ABSOLUTE RULE: DO NOT REBUILD MY WEBSITE
+
+THIS IS THE MOST IMPORTANT REQUIREMENT.
+
+I HAVE ALREADY DEVELOPED A COMPLETE WEBSITE.
+
+Your responsibility is to improve the existing application, not replace it.
+
+DO NOT:
+- Recreate the application from scratch.
+- Replace the existing homepage.
+- Replace the existing design system.
+- Change the website's visual identity.
+- Remove existing components.
+- Remove existing sections.
+- Replace the entire routing architecture.
+- Replace existing authentication.
+- Replace existing APIs without necessity.
+- Delete or reset existing user data.
+- Introduce duplicate functionality.
+- Convert the application into an unrelated SaaS dashboard.
+- Generate a generic blogging template.
+- Change the project's technology stack without a compelling technical justification.
+
+MANDATORY FIRST ACTION:
+
+Inspect the complete repository before editing any file.
+
+Understand the actual implementation, not just filenames.
+
+Study:
+- Existing React components.
+- Existing TypeScript interfaces.
+- Existing application state.
+- Existing API contracts.
+- Existing backend routes.
+- Existing database operations.
+- Existing security middleware.
+- Existing authentication.
+- Existing role permissions.
+- Existing CSS and Tailwind configuration.
+- Existing responsive layouts.
+- Existing assets.
+- Existing unit tests.
+- Existing environment variables.
+
+Prepare an internal feature-to-code map.
+
+For every proposed enhancement, identify:
+1. Existing implementation.
+2. Existing component or API involved.
+3. What is missing.
+4. What needs improvement.
+5. What new functionality is required.
+6. How backward compatibility will be maintained.
+
+Never assume something is missing without inspecting the actual source code.
+
+# 03. STRICT TECHNOLOGY STACK PRESERVATION
+
+Existing frontend:
+- React 19.
+- TypeScript.
+- Vite 8.
+- Tailwind CSS 4.
+- Lucide React.
+
+Existing backend:
+- Node.js.
+- Express 4.
+- TypeScript.
+- Existing server.ts architecture.
+
+Existing AI:
+- Google Gemini integration.
+- Existing semantic search implementation.
+
+Existing persistence:
+- Current centralized database abstraction.
+- Existing JSON-based database implementation.
+
+Preserve the existing architecture wherever practical.
+
+Do not introduce:
+- Next.js migration.
+- Unnecessary framework replacements.
+- Multiple competing state-management systems.
+- Unnecessary component libraries.
+- Duplicate API clients.
+- Unnecessary animation frameworks.
+
+Additional dependencies must be justified by actual functionality and compatibility.
+
+# 04. STRICT DESIGN SYSTEM LOCK
+
+THE EXISTING COLOR PALETTE MUST REMAIN UNCHANGED.
+
+Warm Editorial Broadsheet identity:
+
+Primary background:
+#FFFEFA
+
+Elevated surfaces:
+#FBF9F5
+#F7F4EE
+#F5F2EA
+
+Borders:
+#E8E5DF
+#D8D3C8
+#C9C3B8
+
+Primary text:
+#171717
+
+Secondary text:
+#262626
+#525252
+#595959
+
+Muted text:
+#666666
+#737373
+#8A857C
+
+Functional colors:
+#991B1B — Crimson.
+#4D5E3C — Verified.
+#B45309 — Pending.
+#0E7490 — Announcements.
+#6D28D9 — AI functionality.
+
+EXISTING TYPOGRAPHY MUST REMAIN:
+
+Playfair Display:
+Editorial headlines and prominent headings.
+
+Plus Jakarta Sans:
+Body text, navigation and interface.
+
+JetBrains Mono:
+Technical metadata, dates, counters, code and telemetry.
+
+STRICT DESIGN RESTRICTIONS:
+
+Do not introduce a new primary color.
+
+Do not introduce gradients that change the existing identity.
+
+Do not introduce random accent colors.
+
+Do not replace the existing fonts.
+
+Do not turn every component into rounded cards.
+
+Do not use excessive shadows.
+
+Do not create an ordinary Bootstrap-style admin dashboard.
+
+Do not destroy the editorial newspaper-inspired visual composition.
+
+Improve sophistication through:
+- Better typography hierarchy.
+- Professional whitespace.
+- Editorial grid systems.
+- Precise spacing.
+- Strong content hierarchy.
+- Refined borders.
+- Sophisticated interaction states.
+- Elegant transitions.
+- Better visual alignment.
+- Responsive composition.
+- Consistent component behavior.
+
+The website should feel expensive, mature, intelligent and professionally art-directed.
+
+# 05. GLOBAL PRODUCT EXPERIENCE
+
+Improve the entire application as one connected ecosystem.
+
+Create a consistent experience across:
+
+1. Public Editorial.
+2. Article Discovery.
+3. Article Reading.
+4. Student Author Workspace.
+5. Faculty Editorial Workspace.
+6. Publishing Studio.
+7. Community Interaction.
+8. Notifications.
+9. AI Discovery.
+10. Author Portfolios.
+
+Every area must share the same visual identity and design language.
+
+Avoid isolated feature implementations that do not integrate with the existing product.
+
+# 06. PUBLIC HOMEPAGE — EDITORIAL EXCELLENCE
+
+Upgrade the existing homepage without replacing its sections.
+
+Existing components:
+- Header.
+- HeroSection.
+- EventsSection.
+- FeaturedStory.
+- ArticlesSection.
+- DepartmentNewsSection.
+- DeveloperOfMonthSection.
+- AchievementsSection.
+- NewsletterSection.
+- ReviewsSection.
+- Footer.
+
+Advanced enhancements:
+
+A. Editorial Hero:
+- Stronger headline hierarchy.
+- Sophisticated editorial masthead.
+- Dynamic publication statistics.
+- Featured publication.
+- Better responsive composition.
+- Subtle entrance animations.
+- Professional information hierarchy.
+
+B. Featured Stories:
+- Editorial feature layout.
+- Rich image presentation.
+- Author information.
+- Category metadata.
+- Reading time.
+- Publication date.
+- Engagement metrics.
+
+C. Article Discovery:
+- Latest.
+- Trending.
+- Most read.
+- Recently updated.
+- Recommended.
+- Category-based discovery.
+- Author-based discovery.
+
+D. Department Editorial:
+- Technical news.
+- Campus reports.
+- Hackathon coverage.
+- Workshop reports.
+- Student achievements.
+- Faculty announcements.
+
+E. Content Personalization:
+- Recommended reading.
+- Followed authors.
+- Recently published in preferred categories.
+- Continue reading.
+
+F. Homepage Performance:
+- Lazy-loaded images.
+- Skeleton loading.
+- Efficient pagination.
+- Smooth interactions.
+- Responsive grids.
+
+All sections must use real application data.
+
+# 07. ADVANCED CONTENT DISCOVERY ENGINE
+
+Upgrade SmartSearchModal into a powerful editorial discovery system.
+
+Capabilities:
+
+- Instant search.
+- Semantic search.
+- Search suggestions.
+- Search history.
+- Category filtering.
+- Author filtering.
+- Date filtering.
+- Content type filtering.
+- Relevance ranking.
+- Typo-tolerant search where practical.
+- Related keyword suggestions.
+- Recent searches.
+- Trending searches.
+
+Keyboard support:
+- Ctrl + K.
+- Cmd + K.
+- Arrow-key navigation.
+- Enter to open.
+- Escape to close.
+
+Search results should show:
+- Article title.
+- Author.
+- Category.
+- Publication date.
+- Reading time.
+- Short relevant excerpt.
+- Matching relevance information.
+
+AI search must remain optional.
+
+If Gemini is unavailable, the existing lexical search must continue functioning.
+
+Do not send private drafts or restricted content to external AI services.
+
+# 08. ADVANCED ARTICLE READING ENGINE
+
+Transform ArticleReaderModal into an immersive professional reading environment.
+
+Create a high-quality reading experience.
+
+Features:
+
+1. Distraction-free reading.
+2. Reading progress.
+3. Interactive table of contents.
+4. Heading-based navigation.
+5. Adjustable font size.
+6. Reading-width controls.
+7. Reading theme using existing palette only.
+8. Personal highlights.
+9. Private reading notes.
+10. Bookmark collections.
+11. Reading history.
+12. Reading completion tracking.
+13. Article sharing.
+14. Related content.
+15. Previous and next articles.
+16. Author profile preview.
+17. Responsive image galleries.
+18. Captions and alt text.
+19. Advanced code blocks.
+20. One-click code copying.
+21. Syntax highlighting.
+22. Comments and threaded replies.
+
+Add a personalized reading library.
+
+Users should be able to:
+- Save articles.
+- Organize collections.
+- Resume unfinished reading.
+- Find previously read articles.
+- Access their private notes.
+
+Keep private notes and highlights private to their owners.
+
+# 09. NEXT-GENERATION BLOG PUBLISHING STUDIO
+
+Upgrade BlogStudioModal into a professional editorial production environment.
+
+EDITOR FEATURES:
+
+- Rich text editing.
+- Block-based editing.
+- Drag-and-drop block reordering.
+- Heading blocks.
+- Paragraph blocks.
+- Code blocks.
+- Quote blocks.
+- Callout blocks.
+- Table blocks.
+- Image blocks.
+- Image captions.
+- Link blocks.
+- List blocks.
+- Media embedding with URL validation.
+
+WRITING ASSISTANCE:
+
+- Word count.
+- Character count.
+- Reading-time estimation.
+- Writing progress.
+- Grammar suggestions.
+- Readability analysis.
+- Title suggestions.
+- Article summary.
+- Suggested tags.
+
+MEDIA MANAGEMENT:
+
+- Upload images.
+- Image previews.
+- Image captions.
+- Alt text.
+- Image replacement.
+- File validation.
+- File size restrictions.
+- Secure media storage.
+
+PUBLISHING WORKFLOW:
+
+- Save draft.
+- Autosave.
+- Recover drafts.
+- Preview.
+- Submit for approval.
+- Request revisions.
+- Review feedback.
+- Publish when authorized.
+- Schedule publication.
+- Unpublish when authorized.
+- Archive.
+- Restore revisions.
+
+SEO:
+
+- SEO title.
+- Meta description.
+- URL slug.
+- Canonical URL where appropriate.
+- Open Graph metadata.
+- Social sharing preview.
+- Article structured data.
+
+EDITORIAL QUALITY CHECKLIST:
+
+- Title present.
+- Category selected.
+- Description completed.
+- Cover image configured.
+- Image alt text completed.
+- Article content validated.
+- Code blocks checked.
+- SEO metadata checked.
+- Preview completed.
+
+Do not automatically rewrite or publish a student's work.
+
+The author must approve AI-generated suggestions.
+
+# 10. ADVANCED STUDENT AUTHOR WORKSPACE
+
+Upgrade StudentDashboardView.
+
+It must become a complete personal publishing workspace.
+
+DASHBOARD OVERVIEW:
+
+- Welcome area.
+- Author profile.
+- Contribution statistics.
+- Publication statistics.
+- Reading statistics.
+- Engagement statistics.
+- Recent activity.
+
+ARTICLE MANAGEMENT:
+
+- All articles.
+- Published.
+- Draft.
+- Pending approval.
+- Revision requested.
+- Rejected.
+- Scheduled where authorized.
+
+AUTHOR ANALYTICS:
+
+- Total article views.
+- Unique readers where reliably measurable.
+- Likes.
+- Comments.
+- Bookmarks.
+- Reading completion.
+- Monthly engagement.
+- Article performance.
+
+PERSONAL DEVELOPMENT:
+
+- Writing milestones.
+- Publication history.
+- Verified achievements.
+- Author reputation.
+- Contribution leaderboard.
+- Technical skills.
+- Portfolio completeness.
+
+PERSONAL LIBRARY:
+
+- Saved articles.
+- Reading history.
+- Private notes.
+- Collections.
+- Followed authors.
+
+The dashboard must be personalized using the authenticated account.
+
+Never expose another student's private data.
+
+# 11. ADVANCED FACULTY EDITORIAL COMMAND CENTER
+
+Upgrade FacultyDashboardView into a sophisticated editorial administration environment.
+
+This is not simply another student dashboard with additional buttons.
+
+It must have its own faculty-focused information architecture.
+
+A. EDITORIAL OVERVIEW
+
+- Total publications.
+- Pending submissions.
+- Published articles.
+- Articles requiring revision.
+- Active authors.
+- Monthly publishing trends.
+- Category distribution.
+- Editorial activity.
+
+B. MODERATION WORKSPACE
+
+- Moderation queue.
+- Review priorities.
+- Assigned reviewer.
+- Submission history.
+- Revision comparison.
+- Faculty feedback.
+- Approve.
+- Reject with reason.
+- Request changes.
+- Publish.
+- Archive.
+
+C. STUDENT MONITORING
+
+- Student directory.
+- Individual student profile.
+- Publication history.
+- Contribution analytics.
+- Achievement verification.
+- Editorial participation.
+
+D. EDITORIAL CALENDAR
+
+- Scheduled articles.
+- Upcoming events.
+- Publication dates.
+- Department circulars.
+- Editorial deadlines.
+
+E. CONTENT QUALITY
+
+- Flagged articles.
+- Reported comments.
+- Duplicate-content warnings.
+- Incomplete submissions.
+- Moderation status.
+
+F. REPORTING
+
+- Monthly editorial reports.
+- Student participation.
+- Category performance.
+- Publication statistics.
+- Engagement reports.
+
+All faculty operations must be protected by backend authorization.
+
+Do not weaken or bypass existing RBAC.
+
+# 12. AI EDITORIAL INTELLIGENCE
+
+Extend the existing Gemini integration.
+
+Build an optional AI editorial assistant.
+
+Capabilities:
+
+1. Intelligent article search.
+2. Semantic recommendations.
+3. Related article discovery.
+4. Article summary generation.
+5. Headline recommendations.
+6. Category suggestions.
+7. Tag suggestions.
+8. Readability analysis.
+9. Grammar suggestions.
+10. Similarity detection.
+11. Topic discovery.
+12. Search intent understanding.
+
+AI SAFETY:
+
+- AI must not fabricate technical facts.
+- AI must not publish automatically.
+- AI must not modify content without author approval.
+- AI must not expose API credentials.
+- AI must not process unauthorized private information.
+- AI functionality must gracefully degrade if unavailable.
+
+Clearly identify AI-generated suggestions.
+
+# 13. AUTHOR IDENTITY AND REPUTATION ENGINE
+
+Develop the existing author ecosystem further.
+
+Add:
+
+- Professional author profiles.
+- Verified contributor identity.
+- Author biographies.
+- Technical expertise.
+- Skills and interests.
+- GitHub and LinkedIn links.
+- Published articles.
+- Contribution statistics.
+- Verified achievements.
+- Followers.
+- Author activity.
+
+REPUTATION SYSTEM:
+
+- Contributor levels.
+- Editorial milestones.
+- Publication streaks.
+- Technical article recognition.
+- Verified achievement points.
+- Monthly recognition.
+
+Preserve transparent scoring.
+
+Prevent:
+- Duplicate likes.
+- Artificial view inflation.
+- Automated reputation manipulation.
+- Unauthorized achievement verification.
+
+# 14. ADVANCED COMMUNITY EXPERIENCE
+
+Upgrade existing community functionality.
+
+Add:
+
+- Threaded discussions.
+- Comment replies.
+- Comment reactions where appropriate.
+- Author following.
+- Notification preferences.
+- Article collections.
+- Social sharing.
+- Community contribution recognition.
+- Report and moderation workflows.
+
+Improve interaction feedback.
+
+Add:
+- Optimistic updates where safe.
+- Loading states.
+- Error recovery.
+- Empty states.
+- Duplicate-action prevention.
+
+Do not sacrifice data integrity for animation.
+
+# 15. NOTIFICATION AND REAL-TIME ARCHITECTURE
+
+Upgrade NotificationsDrawer.
+
+Notification types:
+
+- Article approved.
+- Article rejected.
+- Revision requested.
+- New comment.
+- New reply.
+- New follower.
+- Article liked.
+- Achievement verified.
+- New announcement.
+- Publication reminder.
+
+Add:
+
+- Unread indicators.
+- Mark as read.
+- Mark all as read.
+- Notification filtering.
+- User preferences.
+- Relevant deep links.
+
+If real-time delivery is implemented, use an architecture compatible with the existing Express application.
+
+Use WebSocket or Server-Sent Events only when justified.
+
+Implement authentication and authorization for real-time subscriptions.
+
+Provide a reliable polling fallback.
+
+# 16. ADVANCED ANALYTICS ENGINE
+
+Build a reliable analytics layer.
+
+Metrics:
+
+- Article views.
+- Unique viewer estimates.
+- Likes.
+- Comments.
+- Bookmarks.
+- Reading completion.
+- Average engagement.
+- Category popularity.
+- Author contribution.
+- Monthly trends.
+
+Use honest metric definitions.
+
+Do not label raw page requests as unique human readers.
+
+Add:
+
+- Date filters.
+- Category filters.
+- Article filters.
+- Exportable reports where authorized.
+- Faculty-level reporting.
+- Student-level personal analytics.
+
+Analytics must be based on actual stored events or trustworthy derived data.
+
+# 17. SECURITY ENGINEERING
+
+Perform a complete security audit.
+
+Inspect and strengthen:
+
+- Password hashing.
+- Authentication.
+- Session expiration.
+- Session signing.
+- Faculty authorization.
+- Student ownership checks.
+- API input validation.
+- XSS protection.
+- CSRF protection where applicable.
+- CORS configuration.
+- Rate limiting.
+- Request-size restrictions.
+- File uploads.
+- URL validation.
+- HTML sanitization.
+- Audit logs.
+- Error handling.
+- Secret management.
+- Data access permissions.
+
+Important existing security architecture must be preserved and improved.
+
+Do not store credentials in localStorage.
+
+Do not trust client-side role checks.
+
+Do not expose faculty-only APIs.
+
+Do not trust client-supplied author IDs.
+
+Validate ownership and permissions on the backend.
+
+Use secure file storage and strict upload validation.
+
+Never expose sensitive information in logs.
+
+# 18. DATABASE AND SCALABILITY
+
+The current application uses centralized JSON persistence.
+
+Initially preserve compatibility.
+
+However, design the system to support a future managed database migration.
+
+Evaluate:
+- PostgreSQL.
+- Prisma or Drizzle.
+- Database migrations.
+- Relational integrity.
+- Transactions.
+- Indexing.
+- Backup and recovery.
+- Concurrency.
+- Connection management.
+
+Do not perform a destructive database migration without explicit authorization.
+
+If implementing new data structures:
+- Use validated schemas.
+- Maintain backward compatibility.
+- Provide migration scripts.
+- Preserve existing records.
+- Test upgrade and rollback procedures.
+
+Avoid race conditions and unsafe concurrent file writes.
+
+# 19. VISUAL INTERACTION AND MOTION ENGINE
+
+Make the website feel polished and alive without compromising the editorial identity.
+
+Add carefully designed:
+
+- Hover transitions.
+- Button feedback.
+- Article card interactions.
+- Image reveal effects.
+- Modal transitions.
+- Scroll progress.
+- Loading transitions.
+- Dashboard microinteractions.
+- Notification animations.
+- Subtle navigation indicators.
+
+Avoid:
+- Excessive parallax.
+- Unnecessary 3D objects.
+- Constant background animation.
+- Distracting particles.
+- Excessive bouncing.
+- Long loading animations.
+- Animations that obstruct reading.
+
+Respect prefers-reduced-motion.
+
+Use lightweight, performant animation techniques.
+
+# 20. MOBILE AND RESPONSIVE ENGINEERING
+
+Ensure every feature works on:
+
+- Desktop.
+- Laptop.
+- Tablet.
+- Mobile.
+
+Review every existing component.
+
+Adapt:
+- Navigation.
+- Article grids.
+- Reading layouts.
+- Editor interface.
+- Dashboard tables.
+- Analytics charts.
+- Modals.
+- Forms.
+- Search.
+- Notification drawers.
+
+Do not merely shrink desktop layouts.
+
+Use mobile-first layout decisions while preserving the original visual identity.
+
+# 21. SEO AND PUBLICATION DISCOVERABILITY
+
+Improve the public editorial publication's discoverability.
+
+Add:
+
+- Dynamic page titles.
+- Meta descriptions.
+- Canonical URLs.
+- Open Graph metadata.
+- Social previews.
+- Sitemap.
+- Robots directives.
+- Semantic headings.
+- Article structured data.
+- Author metadata.
+- Accessible image descriptions.
+
+Ensure private student dashboards, drafts and faculty content are not indexed.
+
+Do not expose private article previews to public crawlers.
+
+# 22. PERFORMANCE ENGINEERING
+
+Optimize:
+
+- Component rendering.
+- React state updates.
+- Bundle size.
+- Lazy loading.
+- Image dimensions.
+- Image compression.
+- API response size.
+- Search indexing.
+- Article rendering.
+- Dashboard calculations.
+- Data fetching.
+- Caching where safe.
+
+Use code splitting for substantial application areas when beneficial.
+
+Avoid unnecessary dependencies.
+
+Ensure that enhancements do not create performance regressions.
+
+# 23. ACCESSIBILITY ENGINEERING
+
+Implement:
+
+- Semantic HTML.
+- Keyboard navigation.
+- Focus management.
+- Accessible modal behavior.
+- Accessible labels.
+- Screen-reader feedback.
+- Appropriate contrast.
+- Reduced-motion support.
+- Form validation messages.
+- Accessible tables.
+- Logical heading structure.
+
+All critical functionality must work without relying exclusively on a mouse.
+
+# 24. TESTING AND QUALITY ASSURANCE
+
+Before completing any phase:
+
+Run the existing tests.
+
+Run TypeScript validation.
+
+Run the production build.
+
+Test:
+- Registration.
+- Login.
+- Logout.
+- Student authorization.
+- Faculty authorization.
+- Article creation.
+- Draft saving.
+- Article editing.
+- Article submission.
+- Approval.
+- Rejection.
+- Revision requests.
+- Publication.
+- Likes.
+- Bookmarks.
+- Comments.
+- Notifications.
+- Search.
+- Achievements.
+- Newsletter.
+- Reviews.
+- Analytics.
+- File uploads.
+
+Add tests for new functionality.
+
+Test:
+- Unauthorized access.
+- Invalid input.
+- Duplicate actions.
+- Missing data.
+- Network failures.
+- Concurrent requests.
+- Responsive layouts.
+
+Never declare a feature complete merely because its interface renders.
+
+# 25. EXECUTION STRATEGY — CONTROLLED IMPLEMENTATION
+
+Work in the following phases.
+
+PHASE 0 — COMPLETE PROJECT AUDIT
+Inspect all files and create a feature-to-code map.
+Identify existing capabilities, missing capabilities, technical debt and risks.
+
+PHASE 1 — DESIGN SYSTEM REFINEMENT
+Improve reusable components, typography, spacing, layout and responsiveness without changing colors or fonts.
+
+PHASE 2 — PUBLIC EDITORIAL EXPERIENCE
+Improve homepage, article discovery, event reporting and content presentation.
+
+PHASE 3 — READING ENGINE
+Upgrade article reading, navigation, bookmarks, private notes and highlights.
+
+PHASE 4 — PUBLISHING STUDIO
+Upgrade editor, media handling, SEO and revision workflows.
+
+PHASE 5 — STUDENT AUTHOR WORKSPACE
+Upgrade personal publishing, analytics, portfolio and reading library.
+
+PHASE 6 — FACULTY COMMAND CENTER
+Upgrade moderation, analytics, editorial calendar and reporting.
+
+PHASE 7 — AI INTELLIGENCE
+Add optional editorial assistance and semantic discovery.
+
+PHASE 8 — COMMUNITY AND NOTIFICATIONS
+Improve discussion, following and notification experiences.
+
+PHASE 9 — SECURITY AND SCALABILITY
+Perform security audit, database reliability improvements and performance optimization.
+
+PHASE 10 — COMPLETE QA
+Run tests, build, responsive verification and regression testing.
+
+Do not jump randomly between phases.
+
+Do not implement every feature in a single enormous unverified code change.
+
+# 26. REQUIRED ENGINEERING BEHAVIOR
+
+Before modifying a file:
+- Read its existing contents.
+- Understand its dependencies.
+- Identify affected features.
+- Check for reusable logic.
+
+When modifying a file:
+- Preserve unrelated code.
+- Make focused changes.
+- Maintain TypeScript types.
+- Avoid duplicate implementations.
+- Preserve existing API contracts.
+- Update tests where necessary.
+
+When adding a feature:
+- Implement its complete data flow.
+- Connect frontend and backend.
+- Add persistence when needed.
+- Implement server-side authorization.
+- Add validation.
+- Add error handling.
+- Add loading and empty states.
+- Add tests.
+
+If a requirement cannot be implemented safely within the current architecture:
+Explain the limitation, propose the safest compatible approach and wait for approval before destructive architectural changes.
+
+Do not silently remove functionality to make implementation easier.
+
+# 27. FINAL PRODUCT ACCEPTANCE CRITERIA
+
+The upgraded Inkline must satisfy all of the following:
+
+[ ] Existing homepage preserved.
+[ ] Existing visual identity preserved.
+[ ] Existing colors preserved.
+[ ] Existing typography preserved.
+[ ] Existing features continue working.
+[ ] Existing user data preserved.
+[ ] Professional article reading experience.
+[ ] Advanced publishing studio.
+[ ] Advanced student workspace.
+[ ] Advanced faculty command center.
+[ ] AI editorial assistance.
+[ ] Advanced search and discovery.
+[ ] Reliable author reputation.
+[ ] Community interaction.
+[ ] Notification improvements.
+[ ] Analytics improvements.
+[ ] Secure authorization.
+[ ] Reliable persistence.
+[ ] Responsive design.
+[ ] Accessibility improvements.
+[ ] SEO improvements.
+[ ] Performance improvements.
+[ ] TypeScript validation passes.
+[ ] Existing tests pass.
+[ ] Production build succeeds.
+[ ] New features have appropriate tests.
+[ ] No critical regressions.
+
+# 28. FINAL COMMAND — PRODUCT ENGINEERING MISSION
+
+You are NOT building a new blogging website.
+
+You are evolving an existing, functioning departmental editorial platform into a next-generation professional publishing ecosystem.
+
+Preserve the original Inkline identity.
+
+Preserve the existing application.
+
+Respect the existing architecture.
+
+Improve every important user journey.
+
+Build actual functional features rather than decorative mockups.
+
+Maintain security, reliability and data integrity.
+
+Think deeply before changing architecture.
+
+Implement carefully.
+
+Test continuously.
+
+Deliver production-quality engineering.
+
+THE FINAL EXPERIENCE MUST FEEL LIKE A PREMIUM DIGITAL EDITORIAL PUBLICATION POWERED BY A PROFESSIONAL PUBLISHING PLATFORM.
+
+**PRESERVE THE FOUNDATION.
+ELEVATE THE EXPERIENCE.
+ENGINEER THE NEXT GENERATION OF THE INKLINE EDITORIAL.**

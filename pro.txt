@@ -1,0 +1,330 @@
+================================================================================
+THE INKLINE EDITORIAL | CSE — END-TO-END ARCHITECTURE & FULL-STACK BUILD GUIDE
+Kumaraguru College of Technology (KCT) — Department of Computer Science & Eng.
+================================================================================
+
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+Name        : The Inkline Editorial | CSE
+Purpose     : A full-stack departmental blogging, technical publishing, campus
+              event reporting, student portfolio, achievement verification,
+              and faculty moderation platform built for KCT CSE.
+Architecture: Monolithic TypeScript full-stack web application served from a
+              single Node.js/Express entrypoint (`server.ts`) on port 3000:
+              - Development : Express handles `/api/*` and mounts Vite (`middlewareMode: true`)
+              - Production  : Express handles `/api/*` and serves static `dist/` SPA bundle
+
+Core Capabilities:
+  1. Broadsheet Editorial Frontpage (Hero metrics, Event Reports, Featured Story,
+     Articles Feed with Latest/Trending & 13 CSE Categories, Department Circulars,
+     Developer of the Month Leaderboard, Student Achievements, Newsletter Digest,
+     Community Reviews & Ratings).
+  2. Rich Block-Based Blog Studio (`BlogStudioModal`) with headings, paragraphs,
+     syntax-labeled code blocks, quotes, image URLs, tags, live preview, local
+     draft autosave, scheduled publication, reading-time calculation, and
+     version history snapshots.
+  3. Student Author Platform (`StudentDashboardView`, `AuthorProfileModal`) with
+     profiles, skills/interests, social links, bookmarks, recently viewed list,
+     author following, and own-article lifecycle management.
+  4. Faculty Admin Console (`FacultyDashboardView`) strictly gated by role-based
+     access control (RBAC) for blog approval/rejection/archiving, student
+     activity monitoring (search, filter, sort, pagination), achievement
+     verification, flagged content resolution, announcements, newsletter
+     digest broadcasting, and immutable audit logs.
+  5. Community Interaction System: duplicate-prevented likes, bookmarks, unique
+     view counting, nested comments & replies, author following, and content
+     moderation flagging.
+  6. Smart Discovery (`SmartSearchModal`, Cmd/Ctrl+K): instant client/server
+     lexical search upgraded automatically with server-side Gemini semantic
+     ranking (`@google/genai`) when `GEMINI_API_KEY` is configured.
+
+
+2. TECHNOLOGY STACK & DEPENDENCIES
+--------------------------------------------------------------------------------
+Runtime & Framework:
+  - Node.js + TypeScript 7 (`tsx` for direct TypeScript execution in dev)
+  - React 19 (`react`, `react-dom`) + Vite 8 (`@vitejs/plugin-react`)
+  - Tailwind CSS v4 (`@tailwindcss/vite`, `tailwindcss`, `autoprefixer`)
+  - Express 4 (`express`, `@types/express`)
+  - `lucide-react` for crisp monochrome editorial icons
+  - `@google/genai` (^2.4.0) for server-side Gemini Interactions API semantic search
+  - `dotenv` for `.env` environment loading
+
+Scripts (`package.json`):
+  - `npm run dev`     -> `tsx server.ts` (Express + Vite middleware on port 3000)
+  - `npm run build`   -> `vite build` (outputs client bundle + copies `src/assets/` to `dist/`)
+  - `npm start`       -> `node server.ts` (production server serving `dist/` + `/api/*`)
+  - `npm run lint`    -> `tsc --noEmit` (full TypeScript static typecheck)
+  - `npm run preview` -> `vite preview`
+  - Unit tests        -> `npx --yes tsx --test src/utils/reviews.test.ts src/utils/platform.test.ts`
+
+
+3. REPOSITORY & DIRECTORY ARCHITECTURE
+--------------------------------------------------------------------------------
+/
+├── .env.example                 # Environment template (GEMINI_API_KEY, APP_URL, FACULTY_ADMIN_PASSCODE)
+├── .gitignore                   # Ignores node_modules/, dist/, data/, .env*
+├── index.html                   # HTML shell, Google Fonts (Playfair Display, Plus Jakarta Sans, JetBrains Mono), OG meta
+├── metadata.json                # Applet metadata & capability declarations
+├── package.json                 # Dependencies & npm scripts
+├── tsconfig.json                # TypeScript config (ES2022, react-jsx, bundler resolution, `@/*` alias)
+├── vite.config.ts               # Vite + React + Tailwind v4 + `copy-unbundled-src-assets` build plugin
+├── server.ts                    # Main Express server, auth middleware, all `/api/*` endpoints, Vite integration
+├── data/                        # Runtime persistence folder (created automatically, gitignored)
+│   └── platform-db.json         # Atomic JSON database persisted on disk
+├── server/
+│   ├── security.ts              # scrypt hashing, HMAC session tokens, sanitizers, URL checks, rate limiter
+│   └── store.ts                 # Database schema, seed data generator, atomic load/save, rating aggregation
+└── src/
+    ├── main.tsx                 # React 19 entry point (`createRoot`)
+    ├── index.css                # Tailwind v4 `@import "tailwindcss";`, font tokens, modal animation, reduced-motion
+    ├── App.tsx                  # Root state coordinator, Cmd/Ctrl+K shortcut, view router & modals
+    ├── types/
+    │   └── editorial.ts         # Shared TypeScript domain interfaces across client & server
+    ├── data/
+    │   └── editorialData.ts     # Baseline Event Reports, Featured Story, initial articles, and seed reviews
+    ├── services/
+    │   └── api.ts               # Typed `fetch` client, in-memory Bearer token holder, X-Viewer-Id header
+    ├── utils/
+    │   ├── platform.ts          # Reading time, TOC parser, lexical search, related posts, leaderboard scoring, RBAC state machine
+    │   ├── platform.test.ts     # Node unit tests for platform utilities & security helpers
+    │   ├── reviews.ts           # Review validation, summary math, category filtering, helpful toggles
+    │   └── reviews.test.ts      # Node unit tests for review rules & filtering
+    ├── assets/images/           # Editorial photography embedded in events, stories, and category defaults
+    └── components/
+        ├── Header.tsx           # Sticky masthead navbar, live scroll progress hairline, role desk switcher, mobile drawer
+        ├── HeroSection.tsx      # Broadsheet title masthead & 4-cell live editorial quick-metrics strip
+        ├── EventsSection.tsx    # Topic filter tabs + 2-col Event Report grid with top accent hairlines
+        ├── EventReportModal.tsx # Full event dossier modal (metrics, speaker metadata, gallery, numbered sections)
+        ├── FeaturedStory.tsx    # Folio-framed lead story with `Fig. 01` caption & engagement counters
+        ├── ArticlesSection.tsx  # Latest/Trending toggle, category pills & 13-topic selector, 3-col editorial grid
+        ├── ArticleReaderModal.tsx # Distraction-free reader, progress %, A-/A/A+ font size, 2-col TOC, code copy, comments, reports, related
+        ├── DepartmentNewsSection.tsx # Upcoming/Archived circular filter + venue/date cards
+        ├── DeveloperOfMonthSection.tsx # #01 Spotlight card, Top Contributors with proportional score bars, scoring formula disclosure
+        ├── AchievementsSection.tsx # Verified honors grid, category filters, authenticated achievement submission form
+        ├── NewsletterSection.tsx # Weekly digest issue preview, live subscriber count, subscribe/unsubscribe tabs
+        ├── ReviewsSection.tsx   # Average score, 5★–1★ distribution bars, rating filter, helpful votes, validated review form
+        ├── Footer.tsx           # Broadsheet colophon, quick section navigation, Back to Top
+        ├── EditorialImage.tsx   # Resilient image wrapper with clean fallback typography
+        ├── SmartSearchModal.tsx # Cmd/Ctrl+K discovery modal (lexical + Gemini semantic ranking, suggestions, recent searches)
+        ├── AuthModal.tsx        # Student Sign-In / Registration & Faculty Passcode Claim / Sign-In
+        ├── AuthorProfileModal.tsx # Student portfolio modal (bio, skills, GitHub/LinkedIn, stats, verified honors, follow toggle)
+        ├── BlogStudioModal.tsx  # Block-based article editor (heading/paragraph/code/image/quote, preview, autosave, version history, schedule)
+        ├── NotificationsDrawer.tsx # Slide-over inbox for moderation updates, comments, likes, follows, announcements
+        ├── StudentDashboardView.tsx # Student Desk (My Articles, Bookmarks, Recent History, Honors, Profile Editor)
+        └── FacultyDashboardView.tsx # Faculty Console (Analytics, Moderation Queue, Student Directory, Reports, Achievements, Circulars, Audit Log)
+
+
+4. DESIGN SYSTEM & UI/UX CONVENTIONS
+--------------------------------------------------------------------------------
+Color Palette (Warm Editorial Broadsheet — strictly preserved across all views):
+  - Primary Canvas     : `#FFFEFA` (Warm Ivory Paper)
+  - Elevated Surface   : `#FBF9F5` / `#F7F4EE` / `#F5F2EA`
+  - Hairline Borders   : `#E8E5DF` / `#D8D3C8` / `#C9C3B8`
+  - Primary Ink        : `#171717`
+  - Secondary Body Ink : `#262626` / `#525252` / `#595959`
+  - Muted Meta Ink     : `#666666` / `#737373` / `#8A857C`
+  - Functional Accents : `#991B1B` (alerts/crimson), `#4D5E3C` (verified/success),
+                         `#B45309` (honors/pending), `#0E7490` (announcements), `#6D28D9` (AI search)
+
+Typography:
+  - Display / Headings : `Playfair Display` (`font-serif`), `text-balance` on headlines
+  - Body / UI Controls : `Plus Jakarta Sans` (`font-sans`)
+  - Telemetry / Dates  : `JetBrains Mono` (`font-mono`), `tabular-nums` on all counters & timestamps
+
+UX Craft Standards:
+  - Zero-pill static metadata (`·` separators instead of capsule tags).
+  - Full `1px` hairline borders and crisp horizontal rules (`0px–2px` accents).
+  - Compositor-only modal entry motion (`.inkline-modal-enter`) disabled automatically
+    under `@media (prefers-reduced-motion: reduce)`.
+  - Sticky header includes a `1.5px` scroll-progress hairline and responsive mobile drawer
+    keeping header height compact (`~64px`).
+  - Full keyboard accessibility (`Escape` closes all modals/drawers, `Ctrl/Cmd+K` opens search,
+    `aria-pressed`, `aria-modal`, `role="status"`/`role="alert"`, 40px–44px touch targets).
+
+
+5. CLIENT APPLICATION STATE & FLOWS (`src/App.tsx`)
+--------------------------------------------------------------------------------
+View State Machine (`activeView`):
+  - `'editorial'`       -> Public broadsheet homepage (9 sections + Footer)
+  - `'student-desk'`    -> `StudentDashboardView` (only accessible when `currentUser?.role === 'student'`)
+  - `'faculty-console'` -> `FacultyDashboardView` (only accessible when `currentUser?.role === 'faculty'`)
+
+Browser Storage Keys (Client-Side Non-Sensitive Preferences Only):
+  - `inkline_recently_viewed_v1`      -> Last 6 opened article IDs
+  - `inkline_recent_searches_v1`      -> Last 6 search terms in SmartSearchModal
+  - `inkline_studio_draft_autosave_v1`-> Unsaved new-article block draft recovery in BlogStudioModal
+
+Auth Token Handling (`src/services/api.ts`):
+  - Session Bearer tokens are stored ONLY in JavaScript module memory (`sessionTokenInMemory`),
+    never written to `localStorage` or insecure client storage.
+  - Anonymous unique view tracking sends a per-tab `X-Viewer-Id` header alongside server fallback.
+
+
+6. REST API CONTRACT (`server.ts`)
+--------------------------------------------------------------------------------
+All endpoints return JSON and sanitize plain-text inputs via `sanitizePlainText`
+and external URLs via `validateHttpUrl`. Protected routes validate HMAC-SHA256
+Bearer tokens in request middleware.
+
+[Public & Bootstrap]
+  GET  /api/bootstrap
+       - Reconciles due scheduled (`Approved` + `scheduledAt <= now`) blogs to `Published`.
+       - Syncs author view/like/achievement aggregates.
+       - Returns published blogs, profiles, announcements, achievements, computed
+         developer leaderboard, newsletter issues & active subscriber count,
+         trending topics, reviews, rating summary, `facultyConfigured`, and
+         authenticated user interaction IDs (`likedBlogIds`, `bookmarkedBlogIds`, `followingAuthorIds`).
+
+[Authentication & Profiles]
+  POST /api/auth/register            [Rate-limited] Register student account (creates user + StudentProfile)
+  POST /api/auth/login               [Rate-limited] Student login via email or roll number + password
+  POST /api/auth/faculty-claim       [Rate-limited] First-time faculty passcode setup (when unconfigured)
+  POST /api/auth/faculty-login       [Rate-limited] Faculty sign-in (timingSafeEqual vs env OR scrypt vs stored hash)
+  GET  /api/auth/me                  [Auth]         Fetch current user and profile
+  PATCH /api/profile/me              [Auth, Student] Update bio, year, avatar, GitHub/LinkedIn, skills, interests
+
+[Blogs & Rich Content]
+  GET  /api/blogs/mine               [Auth]         List all articles authored by current user (all statuses)
+  POST /api/blogs                    [Auth]         Create blog (`Draft`/`Pending Approval` for student; up to `Published` for faculty)
+  PATCH /api/blogs/:id               [Auth]         Edit own blog (or any for faculty); validates `canTransitionBlogStatus`, appends `versionHistory` (max 12)
+  DELETE /api/blogs/:id              [Auth]         Delete own blog (or any for faculty) and cascade its comments
+
+[Community Engagement]
+  POST /api/blogs/:id/view           [Public]       Deduplicates views via `viewKeys` (`viewerSeed::blogId`)
+  POST /api/blogs/:id/like           [Auth]         Toggle duplicate-safe like + notify author
+  POST /api/blogs/:id/bookmark       [Auth]         Toggle personal bookmark
+  GET  /api/blogs/:id/comments       [Public]       List chronological comments & replies
+  POST /api/blogs/:id/comments       [Auth]         Add comment or nested reply (`parentCommentId`) + notify author/parent commenter
+  POST /api/authors/:id/follow       [Auth]         Toggle following another author + update follower count + notify author
+  POST /api/reports                  [Auth]         Flag inappropriate blog or comment -> notifies faculty queue
+
+[Achievements & Notifications]
+  POST /api/achievements             [Auth]         Submit student honor (Pending for students; auto-Verified if submitted by faculty)
+  GET  /api/notifications            [Auth]         Fetch user/role/broadcast notifications (latest 40)
+  POST /api/notifications/:id/read   [Auth]         Mark single notification read
+  POST /api/notifications/read-all   [Auth]         Mark all visible notifications read
+
+[Faculty Admin Console — Strictly `role === 'faculty'` (`requireFaculty` -> 403 for students)]
+  GET  /api/faculty/dashboard        [Faculty]      Analytics totals, monthly & category stats, all blogs, student directory, reports, achievements, announcements, audit logs
+  POST /api/faculty/blogs/:id/moderate [Faculty]    Actions: `approve`, `publish`, `reject` (note req.), `request_changes` (note req.), `archive` + notify & audit log
+  POST /api/faculty/reports/:id/resolve [Faculty]   Resolve flagged blog/comment (`dismiss` or `archive_target`) + audit log
+  POST /api/faculty/achievements/:id/verify [Faculty] Mark Pending achievement `Verified` or `Rejected` + notify & audit log
+  POST /api/faculty/announcements    [Faculty]      Create campus circular/workshop/hackathon + broadcast notification + audit log
+  DELETE /api/faculty/announcements/:id [Faculty]   Delete circular + audit log
+  POST /api/faculty/newsletter/broadcast [Faculty]  Publish newsletter issue + audit log
+
+[Smart Search, Newsletter & Community Reviews]
+  POST /api/search/semantic          [Rate-limited] Lexical ranking + Gemini `gemini-4-hydrogen` semantic re-ranking & 1-sentence summary when `GEMINI_API_KEY` is present
+  POST /api/newsletter/subscribe     [Rate-limited] Subscribe or re-activate reader email
+  POST /api/newsletter/unsubscribe   [Rate-limited] Deactivate subscription
+  GET  /api/reviews                  [Public]       Fetch reviews & rating summary
+  POST /api/reviews                  [Rate-limited] Submit validated review & persist
+  POST /api/reviews/:id/helpful      [Rate-limited] Increment/decrement review helpful counter
+
+
+7. DATABASE & PERSISTENCE LAYER (`server/store.ts`)
+--------------------------------------------------------------------------------
+Storage File : `data/platform-db.json` (gitignored, auto-seeded on first boot).
+Write Safety : Atomic writes via `fs.writeFileSync(tempPath)` followed by
+               `fs.renameSync(tempPath, DB_FILE)` to prevent partial/corrupted JSON.
+In-Memory Cache: `cachedDb` serves reads synchronously after initial load and stays
+                 synchronized on every `saveDatabase(db)` call.
+
+Collections inside `PlatformDatabase`:
+  - `users`                 : `StoredUserRecord[]` (credentials with scrypt `salt:hash`)
+  - `profiles`              : `StudentProfile[]`
+  - `blogs`                 : `Article[]` (supports blocks, paragraphs, versionHistory, scheduledAt, status)
+  - `comments`              : `BlogComment[]` (flat storage linked via `parentCommentId`)
+  - `likes`                 : `string[]` (`"${userId}::${blogId}"`)
+  - `bookmarks`             : `string[]` (`"${userId}::${blogId}"`)
+  - `followers`             : `string[]` (`"${followerId}::${authorId}"`)
+  - `viewKeys`              : `string[]` (`"${viewerKey}::${blogId}"`)
+  - `reports`               : `ContentReport[]`
+  - `announcements`         : `DepartmentAnnouncement[]`
+  - `achievements`          : `StudentAchievement[]`
+  - `notifications`         : `AppNotification[]` (capped at 300)
+  - `newsletterSubscribers` : `NewsletterSubscriberRecord[]`
+  - `newsletterIssues`      : `NewsletterIssue[]`
+  - `auditLogs`             : `AuditLogEntry[]` (capped at 250)
+  - `reviews`               : `Review[]`
+  - `facultyPasscodeHash`   : `string | null`
+
+Upgrade Path to Managed Database (Optional Future Scaling):
+  Because all persistence is centralized behind `loadDatabase()` / `saveDatabase()`
+  and typed in `src/types/editorial.ts`, migrating to PostgreSQL (Drizzle/Prisma)
+  or Firestore requires replacing only `server/store.ts` and making handlers async,
+  without rewriting any frontend component or API contract.
+
+
+8. SECURITY & RBAC ARCHITECTURE (`server/security.ts`)
+--------------------------------------------------------------------------------
+1. Password Hashing:
+   - `crypto.scryptSync(password, 16-byte random salt, 64)` stored as `salt:hash`.
+   - Verified with `crypto.timingSafeEqual` to prevent timing side-channels.
+2. Session Tokens:
+   - Base64url JSON payload `{ uid, role, exp }` (12-hour TTL) signed with
+     HMAC-SHA256 using `process.env.SESSION_SECRET` (or 32-byte ephemeral secret).
+3. Rate Limiting:
+   - `authRateLimiter`: max 25 requests / 60s per IP + route.
+   - `writeRateLimiter`: max 45 requests / 60s per IP + route.
+4. Input & URL Hygiene:
+   - `sanitizePlainText` strips null bytes, trims, and bounds string lengths.
+   - `validateHttpUrl` / `sanitizeExternalUrl` strictly allow only `http:` / `https:`
+     (plus `/src/assets/` and `/assets/` for local media), blocking `javascript:` XSS.
+5. Ownership & Role Enforcement:
+   - Students can only edit/delete blogs where `blog.authorId === req.authUser.id`
+     and can only transition statuses via `canTransitionBlogStatus` (`Draft` <-> `Pending Approval`).
+   - All `/api/faculty/*` endpoints require `requireFaculty` (`role === 'faculty'`).
+
+
+9. CORE PURE-LOGIC ALGORITHMS (`src/utils/platform.ts`, `src/utils/reviews.ts`)
+--------------------------------------------------------------------------------
+1. Reading Time (`calculateReadingTimeMinutes`):
+   - Counts words across title + all block texts/captions (or fallback paragraphs)
+     at 180 words/minute, clamped to `>= 1` minute.
+2. Table of Contents (`extractTableOfContents`):
+   - Extracts `heading` blocks into `#section-<id>` anchors (with fallback sections
+     for legacy articles).
+3. Developer of the Month Scoring (`computeDeveloperLeaderboard`):
+   - Excludes faculty; evaluates students using anti-manipulation weights:
+     `Score = round((Published * 15) + (Likes * 4) + (VerifiedAchievements * 12) + min(Views, 2000) * 0.15)`
+   - Assigns tier badges: `>= 120` "Lead Technical Contributor", `>= 75`
+     "Consistent CSE Author", else "Rising Campus Writer".
+4. Community Rating Aggregation (`calculateRatingSummary` & `getReviewsSummaryFromStore`):
+   - Combines historical baseline (`24` reviews at `4.8` avg) with newly persisted
+     community reviews to compute live 1-decimal rating average and total count.
+
+
+10. END-TO-END LOCAL SETUP, TESTING & PRODUCTION BUILD GUIDE
+--------------------------------------------------------------------------------
+Step 1 — Install Dependencies:
+  npm install
+
+Step 2 — Configure Environment Variables:
+  cp .env.example .env
+  Fill in `.env` as needed:
+    GEMINI_API_KEY="your-gemini-api-key"       # Enables AI semantic search (falls back to lexical if omitted)
+    APP_URL="http://localhost:3000"            # Runtime host URL
+    FACULTY_ADMIN_PASSCODE=""                  # Optional; leave blank to claim inline in UI on first run
+    SESSION_SECRET=""                          # Optional; recommended in production for persistent tokens across restarts
+
+Step 3 — Run Development Server:
+  npm run dev
+  -> Visit http://localhost:3000
+  -> Seed student accounts ready for testing:
+     - Email: adithya.23cs104@kct.ac.in (or roll: 23CS104) | Pass: InklineStudent#2026
+     - Email: kavya.23cs119@kct.ac.in   (or roll: 23CS119) | Pass: InklineStudent#2026
+  -> Faculty access: Open "Sign In" -> "Faculty Admin", claim a passcode (>= 8 chars)
+     on first boot (or enter `FACULTY_ADMIN_PASSCODE` if set in `.env`).
+
+Step 4 — Verify Unit Tests & Type Checking:
+  npx --yes tsx --test src/utils/reviews.test.ts src/utils/platform.test.ts
+  npm run lint
+
+Step 5 — Build & Run Production Server:
+  npm run build
+  NODE_ENV=production npm start
+  -> Serves optimized Vite bundle from `dist/` and all `/api/*` endpoints on port 3000
+     (or `PORT` environment variable).
+================================================================================

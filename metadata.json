@@ -1,0 +1,8 @@
+{
+  "name": "The Inkline Editorial | CSE",
+  "description": "A responsive editorial blogging website for student voices, campus stories, event reports, and perspectives from the Department of Computer Science and Engineering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
