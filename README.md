@@ -1,6 +1,6 @@
 # The Inkline Editorial
 
-Frontend-only editorial site for CSE articles, event reports, and campus stories. Backend features are paused; the public showcase runs without environment variables.
+Static, frontend-only editorial site for CSE articles, event reports, and campus stories. Articles and events are bundled with the site; no server or environment variables are required.
 
 ## Run locally
 
@@ -21,6 +21,4 @@ npm run preview
 
 ## Deploy to Vercel
 
-Import this repository as a Vite project. The included `vercel.json` configures the build command and `dist` output directory. No environment variables are required for the frontend showcase.
-
-The backend source is retained but is not part of the static Vercel deployment. Enable backend features only after the backend has been approved and deployed.
+Import this repository as a Vite project. The included `vercel.json` configures the build command and `dist` output directory. The deployed site is static and has no authentication, publishing, comments, moderation, newsletter, or other server-backed actions.

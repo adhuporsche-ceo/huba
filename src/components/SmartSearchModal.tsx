@@ -1,14 +1,12 @@
-import { ArrowRight, Clock, Search, Sparkles, TrendingUp, X } from 'lucide-react';
+import { ArrowRight, Clock, Search, TrendingUp, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Article } from '../types/editorial';
 import { ALL_BLOG_CATEGORIES, rankArticlesLexical } from '../utils/platform';
-import { semanticSearchArticles } from '../services/api';
 
 interface SmartSearchModalProps {
   isOpen: boolean;
   articles: Article[];
   trendingTopics: string[];
-  backendEnabled: boolean;
   onClose: () => void;
   onSelectArticle: (article: Article) => void;
 }
@@ -29,16 +27,12 @@ export function SmartSearchModal({
   isOpen,
   articles,
   trendingTopics,
-  backendEnabled,
   onClose,
   onSelectArticle,
 }: SmartSearchModalProps) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('All');
   const [results, setResults] = useState<Article[]>(articles);
-  const [searchMode, setSearchMode] = useState<'lexical' | 'ai'>('lexical');
-  const [aiSummary, setAiSummary] = useState<string | null>(null);
-  const [searching, setSearching] = useState(false);
   const [recentSearches, setRecentSearches] = useState<string[]>(() => loadRecentSearches());
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -73,30 +67,8 @@ export function SmartSearchModal({
 
   useEffect(() => {
     if (!isOpen) return;
-    const immediate = rankArticlesLexical(articles, query, category);
-    setResults(immediate);
-    setAiSummary(null);
-    setSearchMode('lexical');
-
-    const trimmed = query.trim();
-    if (!backendEnabled || trimmed.length < 3) return;
-
-    const timer = window.setTimeout(async () => {
-      setSearching(true);
-      try {
-        const res = await semanticSearchArticles({ query: trimmed, category });
-        setResults(res.results);
-        setSearchMode(res.mode);
-        setAiSummary(res.aiSummary);
-      } catch {
-        // Keep immediate lexical results on failure
-      } finally {
-        setSearching(false);
-      }
-    }, 320);
-
-    return () => window.clearTimeout(timer);
-  }, [isOpen, articles, query, category, backendEnabled]);
+    setResults(rankArticlesLexical(articles, query, category));
+  }, [isOpen, articles, query, category]);
 
   if (!isOpen) return null;
 
@@ -128,7 +100,7 @@ export function SmartSearchModal({
         <div className="flex items-center justify-between gap-4 border-b border-[#E8E5DF] px-5 py-4 sm:px-7">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#666666]">
-              {backendEnabled ? 'Smart Archive Discovery' : 'Local Archive Search'}
+              Local Archive Search
             </p>
             <h2 id="smart-search-title" className="font-serif text-xl font-normal text-[#171717]">
               Search Articles, Authors &amp; CSE Topics
@@ -251,23 +223,9 @@ export function SmartSearchModal({
         <div className="max-h-[54vh] overflow-y-auto p-5 sm:px-7">
           <div className="flex flex-wrap items-center justify-between gap-2 pb-3 text-xs text-[#666666]">
             <span>
-              {searching
-                ? 'Analyzing technical relevance...'
-                : `${results.length} ${results.length === 1 ? 'article' : 'articles'} matched`}
+              {results.length} {results.length === 1 ? 'article' : 'articles'} matched
             </span>
-            {searchMode === 'ai' && (
-              <span className="inline-flex items-center gap-1.5 text-[#6D28D9]">
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Semantic Match Active</span>
-              </span>
-            )}
           </div>
-
-          {aiSummary && (
-            <p className="mb-4 border border-[#E8E5DF] bg-[#FBF9F5] px-3.5 py-2.5 text-xs leading-relaxed text-[#525252]">
-              {aiSummary}
-            </p>
-          )}
 
           {results.length === 0 ? (
             <div className="border border-[#E8E5DF] bg-[#FBF9F5] p-6 text-center text-sm text-[#525252]">

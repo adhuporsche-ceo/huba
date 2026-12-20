@@ -1,11 +1,6 @@
 import { ArrowUp } from 'lucide-react';
 
-interface FooterProps {
-  showReviews: boolean;
-  backendEnabled: boolean;
-}
-
-export function Footer({ showReviews, backendEnabled }: FooterProps) {
+export function Footer() {
   return (
     <footer
       id="about"
@@ -36,27 +31,12 @@ export function Footer({ showReviews, backendEnabled }: FooterProps) {
             <a href="#articles" className="transition-colors hover:text-[#171717]">
               Articles
             </a>
-            {backendEnabled && (
-              <>
-                <a href="#department-news" className="transition-colors hover:text-[#171717]">
-                  Circulars
-                </a>
-                <a href="#achievements" className="transition-colors hover:text-[#171717]">
-                  Honors
-                </a>
-              </>
-            )}
-            {showReviews && (
-              <a href="#reviews" className="transition-colors hover:text-[#171717]">
-                Reviews
-              </a>
-            )}
           </nav>
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-[11px] text-[#666666] sm:flex-row">
           <div className="flex flex-col items-center gap-1 sm:items-start">
-            <span>Department of Computer Science and Engineering · Student &amp; Faculty Desk</span>
+            <span>Department of Computer Science and Engineering</span>
             <span>Developed by Distrobytez</span>
           </div>
           <a

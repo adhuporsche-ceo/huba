@@ -3,17 +3,9 @@ import { ArrowRight } from 'lucide-react';
 interface HeroSectionProps {
   publishedCount?: number;
   eventsCount?: number;
-  honorsCount?: number;
-  averageRating?: number | string;
 }
 
-export function HeroSection({
-  publishedCount = 4,
-  eventsCount = 4,
-  honorsCount = 0,
-  averageRating = 0,
-}: HeroSectionProps) {
-  const numericRating = Number(averageRating);
+export function HeroSection({ publishedCount = 4, eventsCount = 4 }: HeroSectionProps) {
   return (
     <section
       id="home"
@@ -53,7 +45,7 @@ export function HeroSection({
         </a>
       </div>
 
-      <dl className="mx-auto mt-10 grid max-w-3xl grid-cols-2 divide-x divide-y divide-[#E8E5DF] border border-[#E8E5DF] bg-[#FBF9F5]/75 sm:mt-12 sm:grid-cols-4 sm:divide-y-0">
+      <dl className="mx-auto mt-10 grid max-w-xl grid-cols-2 divide-x divide-[#E8E5DF] border border-[#E8E5DF] bg-[#FBF9F5]/75 sm:mt-12">
         <div className="px-4 py-3.5 text-center">
           <dt className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666]">
             Published Essays
@@ -68,24 +60,6 @@ export function HeroSection({
           </dt>
           <dd className="mt-1 font-serif text-xl tabular-nums text-[#171717] sm:text-2xl">
             {String(eventsCount).padStart(2, '0')}
-          </dd>
-        </div>
-        <div className="px-4 py-3.5 text-center">
-          <dt className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666]">
-            Verified Honors
-          </dt>
-          <dd className="mt-1 font-serif text-xl tabular-nums text-[#171717] sm:text-2xl">
-            {String(honorsCount).padStart(2, '0')}
-          </dd>
-        </div>
-        <div className="px-4 py-3.5 text-center">
-          <dt className="text-[10px] font-medium uppercase tracking-[0.14em] text-[#666666]">
-            Community Rating
-          </dt>
-          <dd className="mt-1 font-serif text-xl tabular-nums text-[#171717] sm:text-2xl">
-            {Number.isFinite(numericRating) && numericRating > 0
-              ? `${numericRating.toFixed(1)} ★`
-              : '—'}
           </dd>
         </div>
       </dl>

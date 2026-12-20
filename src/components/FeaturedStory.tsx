@@ -1,30 +1,19 @@
 import { useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { CSSProperties } from 'react';
-import type { Article, StudentProfile } from '../types/editorial';
+import type { Article } from '../types/editorial';
 import { EditorialImage } from './EditorialImage';
 import { useScrollReveal } from './useScrollReveal';
 import './BlogMotion.css';
 
 interface FeaturedStoryProps {
   article: Article;
-  authors?: StudentProfile[];
   onReadArticle: (article: Article) => void;
-  onOpenAuthor?: (author: StudentProfile) => void;
 }
 
-export function FeaturedStory({
-  article,
-  authors = [],
-  onReadArticle,
-  onOpenAuthor,
-}: FeaturedStoryProps) {
+export function FeaturedStory({ article, onReadArticle }: FeaturedStoryProps) {
   const sectionRef = useRef<HTMLElement>(null);
   useScrollReveal(sectionRef, article.id);
-
-  const authorProfile = authors.find(
-    (a) => a.id === article.authorId || a.name === article.author,
-  );
 
   return (
     <section
@@ -83,30 +72,9 @@ export function FeaturedStory({
           </h3>
           <p className="mt-4 text-base leading-relaxed text-[#525252]">{article.excerpt}</p>
           <p className="mt-4 text-xs text-[#666666]">
-            By{' '}
-            {authorProfile && onOpenAuthor ? (
-              <button
-                type="button"
-                onClick={() => onOpenAuthor(authorProfile)}
-                className="font-medium text-[#171717] underline decoration-[#D8D3C8] underline-offset-4 hover:decoration-[#171717]"
-              >
-                {article.author}
-              </button>
-            ) : (
-              <span className="font-medium text-[#171717]">{article.author}</span>
-            )}{' '}
-            · {article.authorRole}
+            By <span className="font-medium text-[#171717]">{article.author}</span> ·{' '}
+            {article.authorRole}
           </p>
-
-          {(typeof article.views === 'number' || typeof article.likesCount === 'number') && (
-            <p className="mt-2 font-mono text-[11px] text-[#666666] tabular-nums">
-              {typeof article.views === 'number' ? `${article.views} views` : ''}
-              {typeof article.views === 'number' && typeof article.likesCount === 'number'
-                ? ' · '
-                : ''}
-              {typeof article.likesCount === 'number' ? `${article.likesCount} likes` : ''}
-            </p>
-          )}
 
           <div className="mt-6">
             <button

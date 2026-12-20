@@ -1,7 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import type { EventFilterCategory, EventReport } from '../types/editorial';
-import { filterEventsByCategory } from '../utils/reviews';
+import { filterEventsByCategory } from '../utils/contentFilters';
 import { EditorialImage } from './EditorialImage';
 
 interface EventsSectionProps {

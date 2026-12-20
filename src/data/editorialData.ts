@@ -1,4 +1,4 @@
-import type { Article, EventReport, Review, ReviewCategory } from '../types/editorial';
+import type { Article, EventReport } from '../types/editorial';
 
 export const EVENT_REPORTS: EventReport[] = [
   {
@@ -578,7 +578,6 @@ export const FEATURED_STORY: Article = {
     'Fig. 1 — Afternoon discussions outside the academic block following a seminar on systems design.',
   pullQuote:
     'The most memorable breakthroughs rarely begin in a silent exam hall; they start in the ten-minute debate along the walkway right after class.',
-  featured: true,
   paragraphs: [
     'Walk past the shaded colonnade at 4:15 PM on a Wednesday and you will notice a familiar rhythm. Notebooks remain open long after the lecture bell fades, whiteboards get sketched on tablet screens, and second-year undergraduates trade architecture ideas with final-year project leads.',
     'Over the past two semesters, the Department of Computer Science and Engineering has seen a quiet shift in how students approach learning beyond graded assignments. Rather than treating algorithms, distributed systems, and security strictly as syllabus units, small peer circles now meet weekly to dissect research papers and test prototypes together.',
@@ -651,77 +650,4 @@ export const LATEST_ARTICLES: Article[] = [
       'Whether sketching a state machine or drafting an editorial essay, slowing down the first draft remains the fastest route to original thought.',
     ],
   },
-];
-
-export const BASELINE_REVIEW_COUNT = 24;
-export const BASELINE_RATING_AVERAGE = 4.8;
-
-export const INITIAL_REVIEWS: Review[] = [
-  {
-    id: 'rev-1',
-    name: 'Ananya R.',
-    roll: '23CS101',
-    rating: 5,
-    category: 'Event Experience',
-    message: 'The event reports are clear, informative and beautifully presented.',
-    helpfulCount: 18,
-    createdAt: '2026-10-14T10:00:00Z',
-  },
-  {
-    id: 'rev-2',
-    name: 'Karthik S.',
-    roll: '23CS118',
-    rating: 5,
-    category: 'Department Content',
-    message: "A thoughtful way to showcase the department's learning experiences.",
-    helpfulCount: 15,
-    createdAt: '2026-10-13T14:20:00Z',
-  },
-  {
-    id: 'rev-3',
-    name: 'Priya M.',
-    roll: '23CS142',
-    rating: 4,
-    category: 'Event Experience',
-    message: 'Easy to explore and useful for understanding each event.',
-    helpfulCount: 12,
-    createdAt: '2026-10-11T09:30:00Z',
-  },
-  {
-    id: 'rev-4',
-    name: 'Raghav P.',
-    roll: '23CS156',
-    rating: 5,
-    category: 'Content Quality',
-    message: 'The detailed reports make the activities easy to understand and memorable.',
-    helpfulCount: 11,
-    createdAt: '2026-10-09T16:45:00Z',
-  },
-  {
-    id: 'rev-5',
-    name: 'Meera K.',
-    roll: '23CS173',
-    rating: 5,
-    category: 'Visual Experience',
-    message: 'The visual gallery and report sections provide a complete view of the event.',
-    helpfulCount: 9,
-    createdAt: '2026-10-07T11:15:00Z',
-  },
-  {
-    id: 'rev-6',
-    name: 'Vishnu A.',
-    roll: '23CS188',
-    rating: 4,
-    category: 'Department Content',
-    message: 'Professional presentation and well-organised information for students.',
-    helpfulCount: 8,
-    createdAt: '2026-10-05T15:00:00Z',
-  },
-];
-
-export const REVIEW_CATEGORIES: ReviewCategory[] = [
-  'Event Experience',
-  'Content Quality',
-  'Visual Experience',
-  'Department Content',
 ];

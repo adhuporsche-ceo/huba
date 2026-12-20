@@ -1,41 +1,24 @@
 import { ArrowRight } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import type { Article, ArticleCategory, StudentProfile } from '../types/editorial';
+import type { Article, ArticleCategory } from '../types/editorial';
 import { ALL_BLOG_CATEGORIES } from '../utils/platform';
-import { filterArticlesByCategory } from '../utils/reviews';
+import { filterArticlesByCategory } from '../utils/contentFilters';
 import { EditorialImage } from './EditorialImage';
 import { useScrollReveal } from './useScrollReveal';
 import './BlogMotion.css';
 
 interface ArticlesSectionProps {
   articles: Article[];
-  authors?: StudentProfile[];
   onReadArticle: (article: Article) => void;
-  onOpenAuthor?: (author: StudentProfile) => void;
 }
 
-export function ArticlesSection({
-  articles,
-  authors = [],
-  onReadArticle,
-  onOpenAuthor,
-}: ArticlesSectionProps) {
+export function ArticlesSection({ articles, onReadArticle }: ArticlesSectionProps) {
   const [activeCategory, setActiveCategory] = useState<'All' | ArticleCategory>('All');
-  const [feedMode, setFeedMode] = useState<'latest' | 'trending'>('latest');
   const sectionRef = useRef<HTMLElement>(null);
 
-  const categoryFiltered = filterArticlesByCategory(articles, activeCategory);
-  const visibleArticles =
-    feedMode === 'trending'
-      ? [...categoryFiltered].sort(
-          (a, b) =>
-            (b.likesCount ?? 0) * 3 +
-            (b.views ?? 0) -
-            ((a.likesCount ?? 0) * 3 + (a.views ?? 0)),
-        )
-      : categoryFiltered;
-  const revealKey = `${activeCategory}:${feedMode}:${visibleArticles
+  const visibleArticles = filterArticlesByCategory(articles, activeCategory);
+  const revealKey = `${activeCategory}:${visibleArticles
     .map((article) => article.id)
     .join('|')}`;
 
@@ -58,7 +41,7 @@ export function ArticlesSection({
             id="latest-title"
             className="font-serif text-2xl font-normal text-[#171717] sm:text-3xl"
           >
-            {feedMode === 'trending' ? 'Trending articles' : 'Latest articles'}
+            Latest articles
           </h2>
           <p className="mt-1 text-xs font-medium uppercase tracking-[0.14em] text-[#666666]">
             Fresh from the editorial desk ·{' '}
@@ -73,31 +56,6 @@ export function ArticlesSection({
           style={{ '--blog-reveal-order': 1 } as CSSProperties}
           className="inkline-article-controls flex flex-wrap items-center gap-2"
         >
-          <div role="group" aria-label="Sort articles feed" className="flex border border-[#E8E5DF]">
-            <button
-              type="button"
-              onClick={() => setFeedMode('latest')}
-              className={`min-h-[38px] px-3 text-xs font-medium transition-colors duration-150 ${
-                feedMode === 'latest'
-                  ? 'bg-[#171717] text-[#FFFEFA]'
-                  : 'text-[#525252] hover:text-[#171717]'
-              }`}
-            >
-              Latest
-            </button>
-            <button
-              type="button"
-              onClick={() => setFeedMode('trending')}
-              className={`min-h-[38px] border-l border-[#E8E5DF] px-3 text-xs font-medium ${
-                feedMode === 'trending'
-                  ? 'bg-[#171717] text-[#FFFEFA]'
-                  : 'text-[#525252] hover:text-[#171717]'
-              }`}
-            >
-              Trending
-            </button>
-          </div>
-
           <select
             aria-label="Browse all CSE categories"
             value={activeCategory}
@@ -124,11 +82,7 @@ export function ArticlesSection({
           data-testid="articles-grid"
           className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
         >
-          {visibleArticles.map((article, index) => {
-            const authorProfile = authors.find(
-              (a) => a.id === article.authorId || a.name === article.author,
-            );
-            return (
+            {visibleArticles.map((article, index) => (
               <article
                 key={article.id}
                 id={article.category.toLowerCase()}
@@ -146,7 +100,6 @@ export function ArticlesSection({
 
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-[#666666] tabular-nums">
                   {article.category} · {article.readTime}
-                  {typeof article.likesCount === 'number' && ` · ${article.likesCount} likes`}
                 </p>
                 <h3 className="mt-2 font-serif text-xl font-normal leading-snug text-[#171717] sm:text-[1.35rem]">
                   <button
@@ -162,17 +115,7 @@ export function ArticlesSection({
                 </p>
 
                 <div className="mt-4 flex items-center justify-between gap-4 border-t border-[#E8E5DF] pt-3">
-                  {authorProfile && onOpenAuthor ? (
-                    <button
-                      type="button"
-                      onClick={() => onOpenAuthor(authorProfile)}
-                      className="text-xs text-[#666666] underline decoration-[#D8D3C8] underline-offset-4 hover:text-[#171717] hover:decoration-[#171717]"
-                    >
-                      {article.author}
-                    </button>
-                  ) : (
-                    <span className="text-xs text-[#666666]">{article.author}</span>
-                  )}
+                  <span className="text-xs text-[#666666]">{article.author}</span>
 
                   <button
                     type="button"
@@ -187,8 +130,7 @@ export function ArticlesSection({
                   </button>
                 </div>
               </article>
-            );
-          })}
+            ))}
         </div>
       )}
     </section>

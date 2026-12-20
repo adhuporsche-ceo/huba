@@ -1,39 +1,15 @@
-import {
-  Bookmark,
-  Check,
-  Copy,
-  Flag,
-  Heart,
-  MessageSquare,
-  Reply,
-  Share2,
-  UserCheck,
-  UserPlus,
-  X,
-} from 'lucide-react';
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
-import type { Article, AuthUser, BlogComment, StudentProfile } from '../types/editorial';
+import { Check, Copy, Share2, X } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { Article } from '../types/editorial';
 import { extractTableOfContents, getRelatedArticles } from '../utils/platform';
-import { fetchBlogComments, postBlogComment, submitContentReport } from '../services/api';
 import { EditorialImage } from './EditorialImage';
 import { FullSizeImageLink } from './FullSizeImageLink';
 
 interface ArticleReaderModalProps {
   article: Article | null;
   allArticles: Article[];
-  authors: StudentProfile[];
-  currentUser: AuthUser | null;
-  backendEnabled: boolean;
-  isLiked: boolean;
-  isBookmarked: boolean;
-  followingAuthorIds: string[];
   onClose: () => void;
   onSelectArticle: (article: Article) => void;
-  onToggleLike: (articleId: string) => void;
-  onToggleBookmark: (articleId: string) => void;
-  onToggleFollow: (authorId: string) => void;
-  onOpenAuthor: (author: StudentProfile) => void;
-  onRequireAuth: () => void;
 }
 
 type FontSizePreset = 'small' | 'default' | 'large';
@@ -41,19 +17,8 @@ type FontSizePreset = 'small' | 'default' | 'large';
 export function ArticleReaderModal({
   article,
   allArticles,
-  authors,
-  currentUser,
-  backendEnabled,
-  isLiked,
-  isBookmarked,
-  followingAuthorIds,
   onClose,
   onSelectArticle,
-  onToggleLike,
-  onToggleBookmark,
-  onToggleFollow,
-  onOpenAuthor,
-  onRequireAuth,
 }: ArticleReaderModalProps) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const scrollRef = useRef<HTMLElement>(null);
@@ -63,41 +28,15 @@ export function ArticleReaderModal({
   const [copiedCodeId, setCopiedCodeId] = useState<string | null>(null);
   const [shareStatus, setShareStatus] = useState('');
 
-  const [comments, setComments] = useState<BlogComment[]>([]);
-  const [commentBody, setCommentBody] = useState('');
-  const [replyingTo, setReplyingTo] = useState<BlogComment | null>(null);
-  const [commentStatus, setCommentStatus] = useState('');
-
-  const [showReportForm, setShowReportForm] = useState(false);
-  const [reportTarget, setReportTarget] = useState<{ type: 'blog' | 'comment'; id: string }>({
-    type: 'blog',
-    id: '',
-  });
-  const [reportReason, setReportReason] = useState('');
-  const [reportStatus, setReportStatus] = useState('');
-
   useEffect(() => {
     if (!article) return;
     setReadProgress(0);
     setShareStatus('');
-    setShowReportForm(false);
-    setReportReason('');
-    setReportStatus('');
-    setReplyingTo(null);
-    setCommentStatus('');
 
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     closeButtonRef.current?.focus();
     scrollRef.current?.scrollTo({ top: 0 });
-
-    if (backendEnabled) {
-      fetchBlogComments(article.id)
-        .then((res) => setComments(res.comments))
-        .catch(() => setComments([]));
-    } else {
-      setComments([]);
-    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -107,7 +46,7 @@ export function ArticleReaderModal({
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [article, backendEnabled, onClose]);
+  }, [article, onClose]);
 
   const toc = useMemo(() => (article ? extractTableOfContents(article) : []), [article]);
   const relatedArticles = useMemo(
@@ -116,13 +55,6 @@ export function ArticleReaderModal({
   );
 
   if (!article) return null;
-
-  const authorProfile = authors.find(
-    (a) => a.id === article.authorId || a.name === article.author,
-  );
-  const isFollowingAuthor = Boolean(
-    authorProfile && followingAuthorIds.includes(authorProfile.id),
-  );
 
   const handleScroll = () => {
     const el = scrollRef.current;
@@ -156,63 +88,12 @@ export function ArticleReaderModal({
     window.setTimeout(() => setShareStatus(''), 2500);
   };
 
-  const handleCommentSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!currentUser) {
-      onRequireAuth();
-      return;
-    }
-    setCommentStatus('');
-    try {
-      const res = await postBlogComment(article.id, {
-        body: commentBody,
-        parentCommentId: replyingTo?.id ?? null,
-      });
-      setComments((prev) => [...prev, res.comment]);
-      setCommentBody('');
-      setReplyingTo(null);
-      setCommentStatus('Comment published.');
-    } catch (err) {
-      setCommentStatus(err instanceof Error ? err.message : 'Unable to post comment.');
-    }
-  };
-
-  const handleReportSubmit = async (e: FormEvent) => {
-    e.preventDefault();
-    if (!currentUser) {
-      onRequireAuth();
-      return;
-    }
-    try {
-      await submitContentReport({
-        targetType: reportTarget.type,
-        targetId: reportTarget.id || article.id,
-        reason: reportReason,
-      });
-      setReportStatus('Thank you — this report has been queued for faculty review.');
-      setReportReason('');
-      setShowReportForm(false);
-    } catch (err) {
-      setReportStatus(err instanceof Error ? err.message : 'Unable to submit report.');
-    }
-  };
-
   const bodySizeClass =
     fontSize === 'small'
       ? 'text-[0.9375rem] leading-[1.7]'
       : fontSize === 'large'
         ? 'text-[1.125rem] leading-[1.85]'
         : 'text-base leading-[1.8]';
-
-  const topComments = comments.filter((c) => !c.parentCommentId);
-  const repliesByParent = new Map<string, BlogComment[]>();
-  for (const c of comments) {
-    if (c.parentCommentId) {
-      const list = repliesByParent.get(c.parentCommentId) ?? [];
-      list.push(c);
-      repliesByParent.set(c.parentCommentId, list);
-    }
-  }
 
   return (
     <div
@@ -292,51 +173,9 @@ export function ArticleReaderModal({
 
           <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-[#666666]">
-              By{' '}
-              {authorProfile ? (
-                <button
-                  type="button"
-                  onClick={() => onOpenAuthor(authorProfile)}
-                  className="font-medium text-[#171717] underline decoration-[#D8D3C8] underline-offset-4 hover:decoration-[#171717]"
-                >
-                  {article.author}
-                </button>
-              ) : (
-                <span className="font-medium text-[#171717]">{article.author}</span>
-              )}{' '}
-              · {article.authorRole}
-              {typeof article.views === 'number' && ` · ${article.views} views`}
+              By <span className="font-medium text-[#171717]">{article.author}</span> ·{' '}
+              {article.authorRole}
             </p>
-
-            {backendEnabled && authorProfile && currentUser?.id !== authorProfile.id && (
-              <button
-                type="button"
-                onClick={() => {
-                  if (!currentUser) {
-                    onRequireAuth();
-                    return;
-                  }
-                  onToggleFollow(authorProfile.id);
-                }}
-                className={`inline-flex min-h-[34px] items-center gap-1.5 border px-3 py-1 text-xs font-medium transition-colors ${
-                  isFollowingAuthor
-                    ? 'border-[#171717] bg-[#171717] text-[#FFFEFA]'
-                    : 'border-[#D8D3C8] text-[#171717] hover:border-[#171717]'
-                }`}
-              >
-                {isFollowingAuthor ? (
-                  <>
-                    <UserCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Following</span>
-                  </>
-                ) : (
-                  <>
-                    <UserPlus className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>Follow Author</span>
-                  </>
-                )}
-              </button>
-            )}
           </div>
 
           {/* Tags as clean plain-text metadata */}
@@ -346,68 +185,11 @@ export function ArticleReaderModal({
             </p>
           )}
 
-          {/* Engagement Bar */}
           <div className="mt-5 flex flex-wrap items-center gap-2 border-y border-[#E8E5DF] py-3">
-            {backendEnabled && (
-              <>
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!currentUser) {
-                      onRequireAuth();
-                      return;
-                    }
-                    onToggleLike(article.id);
-                  }}
-                  aria-pressed={isLiked}
-                  className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
-                    isLiked
-                      ? 'border-[#171717] bg-[#171717] text-[#FFFEFA]'
-                      : 'border-[#E8E5DF] text-[#525252] hover:border-[#171717] hover:text-[#171717]'
-                  }`}
-                >
-                  <Heart className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span className="tabular-nums">Like · {article.likesCount ?? 0}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    if (!currentUser) {
-                      onRequireAuth();
-                      return;
-                    }
-                    onToggleBookmark(article.id);
-                  }}
-                  aria-pressed={isBookmarked}
-                  className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
-                    isBookmarked
-                      ? 'border-[#171717] bg-[#171717] text-[#FFFEFA]'
-                      : 'border-[#E8E5DF] text-[#525252] hover:border-[#171717] hover:text-[#171717]'
-                  }`}
-                >
-                  <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{isBookmarked ? 'Saved' : 'Bookmark'}</span>
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setReportTarget({ type: 'blog', id: article.id });
-                    setShowReportForm((prev) => !prev);
-                  }}
-                  className="ml-auto inline-flex min-h-[38px] items-center gap-1.5 border border-[#E8E5DF] px-3 py-1.5 text-xs text-[#666666] hover:border-[#991B1B] hover:text-[#991B1B]"
-                >
-                  <Flag className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Report</span>
-                </button>
-              </>
-            )}
-
             <button
               type="button"
               onClick={handleShare}
-              className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#E8E5DF] px-3 py-1.5 text-xs font-medium text-[#525252] hover:border-[#171717] hover:text-[#171717]"
+              className="ml-auto inline-flex min-h-[38px] items-center gap-1.5 border border-[#E8E5DF] px-3 py-1.5 text-xs font-medium text-[#525252] hover:border-[#171717] hover:text-[#171717]"
             >
               <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Share</span>
@@ -419,50 +201,6 @@ export function ArticleReaderModal({
               {shareStatus}
             </p>
           )}
-          {backendEnabled && reportStatus && (
-            <p className="mt-2 text-xs text-[#4D5E3C]" role="status">
-              {reportStatus}
-            </p>
-          )}
-
-          {backendEnabled && showReportForm && (
-            <form
-              onSubmit={handleReportSubmit}
-              className="mt-4 border border-[#E8E5DF] bg-[#FBF9F5] p-4"
-            >
-              <label
-                htmlFor="report-reason"
-                className="block text-[11px] font-medium uppercase tracking-[0.12em] text-[#525252]"
-              >
-                Flag {reportTarget.type === 'comment' ? 'Comment' : 'Article'} for Faculty Review
-              </label>
-              <textarea
-                id="report-reason"
-                rows={2}
-                required
-                value={reportReason}
-                onChange={(e) => setReportReason(e.target.value)}
-                placeholder="Describe technical inaccuracy, plagiarism, or policy concern..."
-                className="mt-2 w-full border border-[#D8D3C8] bg-[#FFFEFA] p-2.5 text-xs text-[#171717] focus:border-[#171717] focus:outline-none"
-              />
-              <div className="mt-2 flex justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setShowReportForm(false)}
-                  className="border border-[#D8D3C8] px-3 py-1.5 text-xs text-[#525252]"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="border border-[#991B1B] bg-[#991B1B] px-3 py-1.5 text-xs font-medium text-[#FFFEFA]"
-                >
-                  Submit Flag
-                </button>
-              </div>
-            </form>
-          )}
-
           {/* Table of Contents */}
           {toc.length > 0 && (
             <nav
@@ -620,127 +358,6 @@ export function ArticleReaderModal({
           <blockquote className="my-8 border-y border-[#E8E5DF] py-6 text-center font-serif text-xl italic leading-relaxed text-[#171717] sm:text-2xl">
             &ldquo;{article.pullQuote}&rdquo;
           </blockquote>
-
-          {/* Nested Discussion Thread */}
-          {backendEnabled && <section aria-labelledby="comments-heading" className="mt-10 border-t border-[#E8E5DF] pt-7">
-            <div className="flex items-center justify-between gap-2">
-              <h3
-                id="comments-heading"
-                className="flex items-center gap-2 font-serif text-2xl font-normal text-[#171717]"
-              >
-                <MessageSquare className="h-5 w-5" aria-hidden="true" />
-                <span>Discussion ({comments.length})</span>
-              </h3>
-            </div>
-
-            <form onSubmit={handleCommentSubmit} className="mt-4 border border-[#E8E5DF] bg-[#FBF9F5] p-4">
-              {replyingTo && (
-                <div className="mb-2 flex items-center justify-between border-b border-[#E8E5DF] pb-2 text-xs text-[#525252]">
-                  <span>
-                    Replying to <strong>{replyingTo.authorName}</strong>
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => setReplyingTo(null)}
-                    className="underline text-[#171717]"
-                  >
-                    Cancel reply
-                  </button>
-                </div>
-              )}
-              <textarea
-                rows={3}
-                value={commentBody}
-                onChange={(e) => setCommentBody(e.target.value)}
-                placeholder={
-                  currentUser
-                    ? 'Contribute a technical note, follow-up question, or peer feedback...'
-                    : 'Sign in as a student or faculty member to join the discussion...'
-                }
-                aria-label="Write a comment"
-                className="w-full border border-[#D8D3C8] bg-[#FFFEFA] p-3 text-sm text-[#171717] placeholder:text-[#8A857C] focus:border-[#171717] focus:outline-none"
-              />
-              <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                <span className="text-xs text-[#525252]">{commentStatus}</span>
-                <button
-                  type="submit"
-                  className="inline-flex min-h-[40px] items-center justify-center border border-[#171717] bg-[#171717] px-4 py-2 text-xs font-medium uppercase tracking-[0.08em] text-[#FFFEFA] hover:bg-transparent hover:text-[#171717]"
-                >
-                  {replyingTo ? 'Post Reply' : 'Post Comment'}
-                </button>
-              </div>
-            </form>
-
-            <div className="mt-5 divide-y divide-[#E8E5DF]">
-              {topComments.length === 0 ? (
-                <p className="py-4 text-xs text-[#666666]">
-                  No comments yet. Start the discussion above.
-                </p>
-              ) : (
-                topComments.map((comment) => {
-                  const replies = repliesByParent.get(comment.id) ?? [];
-                  return (
-                    <div key={comment.id} className="py-4">
-                      <div className="flex flex-wrap items-baseline justify-between gap-2">
-                        <p className="text-sm font-medium text-[#171717]">
-                          {comment.authorName}{' '}
-                          <span className="font-mono text-xs font-normal text-[#666666]">
-                            ({comment.authorRollNo} ·{' '}
-                            {comment.authorRole === 'faculty' ? 'Faculty' : 'Student'})
-                          </span>
-                        </p>
-                        <span className="text-[11px] text-[#666666]">
-                          {new Date(comment.createdAt).toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                          })}
-                        </span>
-                      </div>
-                      <p className="mt-1.5 text-sm leading-relaxed text-[#262626]">{comment.body}</p>
-                      <div className="mt-2 flex items-center gap-4 text-xs">
-                        <button
-                          type="button"
-                          onClick={() => setReplyingTo(comment)}
-                          className="inline-flex items-center gap-1 text-[#525252] hover:text-[#171717]"
-                        >
-                          <Reply className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Reply</span>
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setReportTarget({ type: 'comment', id: comment.id });
-                            setShowReportForm(true);
-                          }}
-                          className="text-[#666666] hover:text-[#991B1B]"
-                        >
-                          Report
-                        </button>
-                      </div>
-
-                      {replies.length > 0 && (
-                        <div className="mt-3 space-y-3 border-t border-[#E8E5DF] bg-[#FBF9F5] p-3.5 sm:ml-6">
-                          {replies.map((reply) => (
-                            <div key={reply.id}>
-                              <p className="text-xs font-medium text-[#171717]">
-                                {reply.authorName}{' '}
-                                <span className="font-mono font-normal text-[#666666]">
-                                  ({reply.authorRollNo})
-                                </span>
-                              </p>
-                              <p className="mt-1 text-xs leading-relaxed text-[#262626]">
-                                {reply.body}
-                              </p>
-                            </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </section>}
 
           {/* Related Articles */}
           {relatedArticles.length > 0 && (
