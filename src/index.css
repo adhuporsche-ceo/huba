@@ -11,6 +11,17 @@
     font-family: var(--font-sans);
     background-color: #fffefa;
     color: #171717;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #fffefa;
+    background-image: url('/src/assets/images/back1.png');
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    background-size: cover;
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {

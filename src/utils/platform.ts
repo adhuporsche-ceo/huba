@@ -10,6 +10,7 @@ import type {
 
 export const ALL_BLOG_CATEGORIES: ArticleCategory[] = [
   'Campus',
+  'Lateral Immersion',
   'Technology',
   'Perspectives',
   'Artificial Intelligence',

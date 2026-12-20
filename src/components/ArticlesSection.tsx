@@ -15,13 +15,6 @@ interface ArticlesSectionProps {
   onOpenAuthor?: (author: StudentProfile) => void;
 }
 
-const ARTICLE_FILTERS: Array<'All' | ArticleCategory> = [
-  'All',
-  'Campus',
-  'Technology',
-  'Perspectives',
-];
-
 export function ArticlesSection({
   articles,
   authors = [],
@@ -103,27 +96,6 @@ export function ArticlesSection({
             >
               Trending
             </button>
-          </div>
-
-          <div role="group" aria-label="Filter articles by category" className="flex flex-wrap gap-2">
-            {ARTICLE_FILTERS.map((category) => {
-              const isActive = activeCategory === category;
-              return (
-                <button
-                  key={category}
-                  type="button"
-                  onClick={() => setActiveCategory(category)}
-                  aria-pressed={isActive}
-                  className={`min-h-[40px] shrink-0 whitespace-nowrap border px-3.5 py-1.5 text-xs font-medium tracking-[0.06em] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] ${
-                    isActive
-                      ? 'border-[#171717] bg-[#171717] text-[#FFFEFA]'
-                      : 'border-[#E8E5DF] bg-transparent text-[#525252] hover:border-[#171717] hover:text-[#171717]'
-                  }`}
-                >
-                  {category}
-                </button>
-              );
-            })}
           </div>
 
           <select

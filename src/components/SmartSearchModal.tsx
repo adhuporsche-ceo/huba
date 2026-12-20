@@ -8,6 +8,7 @@ interface SmartSearchModalProps {
   isOpen: boolean;
   articles: Article[];
   trendingTopics: string[];
+  backendEnabled: boolean;
   onClose: () => void;
   onSelectArticle: (article: Article) => void;
 }
@@ -28,6 +29,7 @@ export function SmartSearchModal({
   isOpen,
   articles,
   trendingTopics,
+  backendEnabled,
   onClose,
   onSelectArticle,
 }: SmartSearchModalProps) {
@@ -77,7 +79,7 @@ export function SmartSearchModal({
     setSearchMode('lexical');
 
     const trimmed = query.trim();
-    if (trimmed.length < 3) return;
+    if (!backendEnabled || trimmed.length < 3) return;
 
     const timer = window.setTimeout(async () => {
       setSearching(true);
@@ -94,7 +96,7 @@ export function SmartSearchModal({
     }, 320);
 
     return () => window.clearTimeout(timer);
-  }, [isOpen, articles, query, category]);
+  }, [isOpen, articles, query, category, backendEnabled]);
 
   if (!isOpen) return null;
 
@@ -126,7 +128,7 @@ export function SmartSearchModal({
         <div className="flex items-center justify-between gap-4 border-b border-[#E8E5DF] px-5 py-4 sm:px-7">
           <div>
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#666666]">
-              Smart Archive Discovery
+              {backendEnabled ? 'Smart Archive Discovery' : 'Local Archive Search'}
             </p>
             <h2 id="smart-search-title" className="font-serif text-xl font-normal text-[#171717]">
               Search Articles, Authors &amp; CSE Topics

@@ -41,6 +41,7 @@ import {
   toggleHelpfulVote,
 } from './utils/reviews';
 import {
+  BACKEND_ENABLED,
   fetchBootstrap,
   fetchNotifications,
   markAllNotificationsRead,
@@ -55,6 +56,8 @@ import {
 } from './services/api';
 
 const RECENTLY_VIEWED_KEY = 'inkline_recently_viewed_v1';
+const SHOW_REVIEWS_SECTION = false;
+
 function loadRecentlyViewed(): string[] {
   try {
     const raw = window.localStorage.getItem(RECENTLY_VIEWED_KEY);
@@ -134,7 +137,7 @@ export function App() {
   }, []);
 
   const loadUserNotifications = useCallback(async (user: AuthUser | null) => {
-    if (!user) {
+    if (!user || !BACKEND_ENABLED) {
       setNotifications([]);
       return;
     }
@@ -147,7 +150,9 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    loadPlatformData();
+    if (BACKEND_ENABLED) {
+      void loadPlatformData();
+    }
   }, [loadPlatformData]);
 
   useEffect(() => {
@@ -178,7 +183,7 @@ export function App() {
       // Ignore storage error
     }
 
-    if (!article.status || article.status === 'Published') {
+    if (BACKEND_ENABLED && (!article.status || article.status === 'Published')) {
       try {
         const res = await recordBlogView(article.id);
         setBlogs((prev) =>
@@ -313,10 +318,12 @@ export function App() {
   const unreadCount = notifications.filter((n) => !n.read).length;
 
   return (
-    <div className="min-h-screen bg-[#FFFEFA] text-[#171717]">
+    <div className="min-h-screen bg-[#FFFEFA]/80 text-[#171717]">
       <Header
         currentUser={currentUser}
         activeView={activeView}
+        backendEnabled={BACKEND_ENABLED}
+        showReviews={SHOW_REVIEWS_SECTION}
         unreadNotifications={unreadCount}
         onSelectView={setActiveView}
         onOpenSearch={() => setSearchModalOpen(true)}
@@ -387,7 +394,7 @@ export function App() {
               onReadArticle={handleOpenArticle}
               onOpenAuthor={setSelectedAuthor}
             />
-            <DepartmentNewsSection announcements={announcements} />
+            {BACKEND_ENABLED && <DepartmentNewsSection announcements={announcements} />}
             <DeveloperOfMonthSection
               rankings={developerRankings}
               authors={authors}
@@ -395,32 +402,38 @@ export function App() {
               onOpenAuthor={setSelectedAuthor}
               onSelectArticle={handleOpenArticle}
             />
-            <AchievementsSection
-              achievements={achievements}
-              currentUser={currentUser}
-              onAchievementAdded={(ach) => {
-                setAchievements((prev) => [ach, ...prev]);
-                loadPlatformData();
-              }}
-              onRequireAuth={() => setAuthModalOpen(true)}
-            />
-            <NewsletterSection
-              issues={newsletterIssues}
-              subscriberCount={newsletterSubscriberCount}
-              onSubscriberCountChange={setNewsletterSubscriberCount}
-            />
-            <ReviewsSection
-              reviews={reviews}
-              ratingSummary={ratingSummary}
-              onAddReview={handleAddReview}
-              onToggleHelpful={handleToggleHelpful}
-              nameInputRef={reviewNameRef}
-            />
+            {BACKEND_ENABLED && (
+              <AchievementsSection
+                achievements={achievements}
+                currentUser={currentUser}
+                onAchievementAdded={(ach) => {
+                  setAchievements((prev) => [ach, ...prev]);
+                  loadPlatformData();
+                }}
+                onRequireAuth={() => setAuthModalOpen(true)}
+              />
+            )}
+            {BACKEND_ENABLED && (
+              <NewsletterSection
+                issues={newsletterIssues}
+                subscriberCount={newsletterSubscriberCount}
+                onSubscriberCountChange={setNewsletterSubscriberCount}
+              />
+            )}
+            {SHOW_REVIEWS_SECTION && (
+              <ReviewsSection
+                reviews={reviews}
+                ratingSummary={ratingSummary}
+                onAddReview={handleAddReview}
+                onToggleHelpful={handleToggleHelpful}
+                nameInputRef={reviewNameRef}
+              />
+            )}
           </>
         )}
       </main>
 
-      <Footer />
+      <Footer showReviews={SHOW_REVIEWS_SECTION} backendEnabled={BACKEND_ENABLED} />
 
       <EventReportModal event={selectedEvent} onClose={() => setSelectedEvent(null)} />
 
@@ -432,6 +445,7 @@ export function App() {
         isLiked={Boolean(selectedArticle && likedBlogIds.includes(selectedArticle.id))}
         isBookmarked={Boolean(selectedArticle && bookmarkedBlogIds.includes(selectedArticle.id))}
         followingAuthorIds={followingAuthorIds}
+        backendEnabled={BACKEND_ENABLED}
         onClose={() => setSelectedArticle(null)}
         onSelectArticle={handleOpenArticle}
         onToggleLike={handleToggleLike}
@@ -456,6 +470,7 @@ export function App() {
         isOpen={searchModalOpen}
         articles={blogs}
         trendingTopics={trendingTopics}
+        backendEnabled={BACKEND_ENABLED}
         onClose={() => setSearchModalOpen(false)}
         onSelectArticle={handleOpenArticle}
       />

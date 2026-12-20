@@ -5,6 +5,8 @@ import type { AuthUser } from '../types/editorial';
 interface HeaderProps {
   currentUser: AuthUser | null;
   activeView: 'editorial' | 'student-desk' | 'faculty-console';
+  backendEnabled: boolean;
+  showReviews: boolean;
   unreadNotifications: number;
   onSelectView: (view: 'editorial' | 'student-desk' | 'faculty-console') => void;
   onOpenSearch: () => void;
@@ -27,6 +29,8 @@ const NAV_LINKS = [
 export function Header({
   currentUser,
   activeView,
+  backendEnabled,
+  showReviews,
   unreadNotifications,
   onSelectView,
   onOpenSearch,
@@ -63,39 +67,19 @@ export function Header({
   return (
     <header className="sticky top-0 z-40 border-b border-[#E8E5DF] bg-[#FFFEFA]/95 backdrop-blur-sm">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 lg:gap-6 lg:px-8">
-        {/* Zone 1: Single-line Brand Wordmark + Animated Inkline Feather SVG */}
+        {/* Zone 1: Site brand */}
         <a
           href="#home"
           onClick={() => onSelectView('editorial')}
           className="flex shrink-0 items-center gap-2.5 whitespace-nowrap text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#171717]"
           aria-label="The Inkline home"
         >
-          <svg
-            viewBox="0 0 36 32"
-            className="inkline-feather h-7 w-7 shrink-0 text-[#171717]"
-            fill="none"
+          <img
+            src="/inkline-mark.svg"
+            alt=""
             aria-hidden="true"
-          >
-            <path
-              d="M29.5 3.5C22.2 4.2 15.8 9.2 12.1 16.5C10.5 19.6 9.5 23.1 8.6 26.8L6.2 28.8"
-              stroke="currentColor"
-              strokeWidth="1.4"
-              strokeLinecap="round"
-            />
-            <path
-              d="M29.5 3.5C28.4 10.6 24.4 16.7 17.8 20.1C15.1 21.5 12.4 22.1 10.1 22.2"
-              stroke="currentColor"
-              strokeWidth="1.2"
-              strokeLinecap="round"
-            />
-            <path
-              d="M23.5 7.4L19.8 11.4M19.8 11.3L16.2 15.2M16.5 15.4L13.1 18.8"
-              stroke="currentColor"
-              strokeWidth="1"
-              strokeLinecap="round"
-              opacity="0.7"
-            />
-          </svg>
+            className="h-9 w-9 shrink-0 object-contain"
+          />
           <span className="font-serif text-lg font-medium tracking-[0.14em] uppercase sm:text-[1.25rem]">
             The Inkline
           </span>
@@ -106,7 +90,11 @@ export function Header({
           aria-label="Main navigation"
           className="hidden items-center gap-4 lg:flex xl:gap-6"
         >
-          {NAV_LINKS.map((link) => (
+          {NAV_LINKS.filter(
+            (link) =>
+              (showReviews || link.href !== '#reviews') &&
+              (backendEnabled || link.href !== '#department-news'),
+          ).map((link) => (
             <a
               key={link.href}
               href={link.href}
@@ -130,7 +118,7 @@ export function Header({
             <Search className="h-4 w-4" aria-hidden="true" />
           </button>
 
-          {currentUser && (
+          {backendEnabled && currentUser && (
             <button
               type="button"
               onClick={onOpenNotifications}
@@ -146,7 +134,7 @@ export function Header({
             </button>
           )}
 
-          {currentUser ? (
+          {backendEnabled && currentUser ? (
             <div className="hidden items-center gap-2 md:flex">
               {currentUser.role === 'student' && (
                 <>
@@ -204,7 +192,7 @@ export function Header({
                 <LogOut className="h-4 w-4" aria-hidden="true" />
               </button>
             </div>
-          ) : (
+          ) : backendEnabled ? (
             <button
               type="button"
               onClick={onOpenAuth}
@@ -212,19 +200,21 @@ export function Header({
             >
               Sign In
             </button>
-          )}
+          ) : null}
 
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              if (activeView !== 'editorial') onSelectView('editorial');
-              onWriteReviewClick();
-            }}
-            className="hidden h-10 shrink-0 whitespace-nowrap border border-[#171717] bg-[#171717] px-3.5 text-xs font-medium tracking-[0.06em] text-[#FFFEFA] transition-colors duration-150 hover:bg-transparent hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] sm:inline-flex sm:items-center"
-          >
-            Share Review
-          </button>
+          {showReviews && (
+            <button
+              type="button"
+              onClick={() => {
+                setMobileMenuOpen(false);
+                if (activeView !== 'editorial') onSelectView('editorial');
+                onWriteReviewClick();
+              }}
+              className="hidden h-10 shrink-0 whitespace-nowrap border border-[#171717] bg-[#171717] px-3.5 text-xs font-medium tracking-[0.06em] text-[#FFFEFA] transition-colors duration-150 hover:bg-transparent hover:text-[#171717] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717] sm:inline-flex sm:items-center"
+            >
+              Share Review
+            </button>
+          )}
 
           <button
             type="button"
@@ -250,7 +240,11 @@ export function Header({
           className="border-t border-[#E8E5DF] bg-[#FFFEFA] px-4 py-4 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col divide-y divide-[#E8E5DF]">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.filter(
+              (link) =>
+                (showReviews || link.href !== '#reviews') &&
+                (backendEnabled || link.href !== '#department-news'),
+            ).map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -265,81 +259,85 @@ export function Header({
             ))}
           </nav>
 
-          <div className="mt-4 space-y-2 border-t border-[#E8E5DF] pt-4">
-            {currentUser ? (
-              <>
-                {currentUser.role === 'student' ? (
-                  <div className="grid grid-cols-2 gap-2">
+          {backendEnabled && (
+            <div className="mt-4 space-y-2 border-t border-[#E8E5DF] pt-4">
+              {currentUser ? (
+                <>
+                  {currentUser.role === 'student' ? (
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          onOpenStudio();
+                        }}
+                        className="min-h-[44px] border border-[#D8D3C8] px-3 text-xs font-medium text-[#171717]"
+                      >
+                        Write Article
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setMobileMenuOpen(false);
+                          onSelectView('student-desk');
+                        }}
+                        className="min-h-[44px] border border-[#171717] px-3 text-xs font-medium text-[#171717]"
+                      >
+                        Student Desk
+                      </button>
+                    </div>
+                  ) : (
                     <button
                       type="button"
                       onClick={() => {
                         setMobileMenuOpen(false);
-                        onOpenStudio();
+                        onSelectView('faculty-console');
                       }}
-                      className="min-h-[44px] border border-[#D8D3C8] px-3 text-xs font-medium text-[#171717]"
+                      className="min-h-[44px] w-full border border-[#171717] px-4 text-xs font-medium text-[#171717]"
                     >
-                      Write Article
+                      Open Faculty Console
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setMobileMenuOpen(false);
-                        onSelectView('student-desk');
-                      }}
-                      className="min-h-[44px] border border-[#171717] px-3 text-xs font-medium text-[#171717]"
-                    >
-                      Student Desk
-                    </button>
-                  </div>
-                ) : (
+                  )}
+
                   <button
                     type="button"
                     onClick={() => {
                       setMobileMenuOpen(false);
-                      onSelectView('faculty-console');
+                      onSignOut();
                     }}
-                    className="min-h-[44px] w-full border border-[#171717] px-4 text-xs font-medium text-[#171717]"
+                    className="min-h-[44px] w-full border border-[#E8E5DF] px-4 text-xs font-medium text-[#525252]"
                   >
-                    Open Faculty Console
+                    Sign Out ({currentUser.name})
                   </button>
-                )}
-
+                </>
+              ) : (
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    onSignOut();
+                    onOpenAuth();
                   }}
-                  className="min-h-[44px] w-full border border-[#E8E5DF] px-4 text-xs font-medium text-[#525252]"
+                  className="min-h-[44px] w-full border border-[#171717] px-4 text-xs font-medium uppercase tracking-[0.1em] text-[#171717]"
                 >
-                  Sign Out ({currentUser.name})
+                  Student / Faculty Sign In
                 </button>
-              </>
-            ) : (
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAuth();
-                }}
-                className="min-h-[44px] w-full border border-[#171717] px-4 text-xs font-medium uppercase tracking-[0.1em] text-[#171717]"
-              >
-                Student / Faculty Sign In
-              </button>
-            )}
+              )}
 
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onSelectView('editorial');
-                onWriteReviewClick();
-              }}
-              className="flex min-h-[44px] w-full items-center justify-center border border-[#171717] bg-[#171717] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#FFFEFA] sm:hidden"
-            >
-              Share Review
-            </button>
-          </div>
+              {showReviews && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileMenuOpen(false);
+                    onSelectView('editorial');
+                    onWriteReviewClick();
+                  }}
+                  className="flex min-h-[44px] w-full items-center justify-center border border-[#171717] bg-[#171717] px-4 py-2.5 text-xs font-medium uppercase tracking-[0.1em] text-[#FFFEFA] sm:hidden"
+                >
+                  Share Review
+                </button>
+              )}
+            </div>
+          )}
         </div>
       )}
 

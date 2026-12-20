@@ -31,18 +31,23 @@ export function EventReportModal({ event, onClose }: EventReportModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[#171717]/75 p-3 backdrop-blur-sm sm:p-6"
-      onMouseDown={(e) => {
-        if (e.target === e.currentTarget) onClose();
+      className="fixed inset-0 z-50 overflow-y-auto bg-[#FFFEFA]"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(255, 254, 250, 0.78), rgba(255, 254, 250, 0.78)), url('/src/assets/images/back1.png')",
+        backgroundPosition: 'center top',
+        backgroundRepeat: 'no-repeat',
+        backgroundAttachment: 'fixed',
+        backgroundSize: 'cover',
       }}
     >
       <article
         role="dialog"
         aria-modal="true"
         aria-labelledby="event-modal-title"
-        className="inkline-modal-enter relative max-h-[92vh] w-full max-w-3xl overflow-y-auto border border-[#E8E5DF] bg-[#FFFEFA] p-5 text-[#171717] shadow-2xl sm:p-10"
+        className="inkline-modal-enter relative min-h-screen w-full bg-transparent p-5 text-[#171717] sm:p-8 lg:p-12"
       >
-        <div className="sticky -top-5 z-10 -mx-5 -mt-5 flex items-center justify-between gap-4 border-b border-[#E8E5DF] bg-[#FFFEFA]/95 px-5 py-4 backdrop-blur-sm sm:-top-10 sm:-mx-10 sm:-mt-10 sm:px-10 sm:py-5">
+        <div className="sticky top-0 z-10 -mx-5 -mt-5 flex items-center justify-between gap-4 border-b border-[#E8E5DF] bg-[#FFFEFA]/95 px-5 py-4 backdrop-blur-sm sm:-mx-8 sm:-mt-8 sm:px-8 sm:py-5 lg:-mx-12 lg:-mt-12 lg:px-12">
           <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#666666]">
             {event.category} · Event {event.number}
           </p>
@@ -81,7 +86,7 @@ export function EventReportModal({ event, onClose }: EventReportModalProps) {
           <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <div className="border border-[#E8E5DF] bg-[#FBF9F5] p-4">
               <strong className="block font-serif text-2xl font-normal tabular-nums text-[#171717]">
-                {event.participants}
+                {event.participants ?? 'Not specified'}
               </strong>
               <span className="text-xs text-[#666666]">Participants</span>
             </div>
@@ -119,6 +124,7 @@ export function EventReportModal({ event, onClose }: EventReportModalProps) {
                     alt={image.caption}
                     fallbackTitle={event.title}
                     aspectClass="aspect-[16/9]"
+                    fit="contain"
                   />
                   <figcaption className="border-t border-[#E8E5DF] px-3 py-2 font-serif text-xs italic text-[#595959]">
                     {image.caption}

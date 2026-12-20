@@ -23,6 +23,8 @@ import type {
 let sessionTokenInMemory: string | null = null;
 let viewerSessionKey = `v-${Math.random().toString(36).slice(2, 10)}`;
 
+export const BACKEND_ENABLED = false;
+
 export function setInMemoryAuthToken(token: string | null): void {
   sessionTokenInMemory = token;
 }
@@ -32,6 +34,10 @@ export function getInMemoryAuthToken(): string | null {
 }
 
 async function apiRequest<T>(url: string, options: RequestInit = {}): Promise<T> {
+  if (!BACKEND_ENABLED) {
+    throw new Error('Backend features are paused until approved.');
+  }
+
   const headers = new Headers(options.headers || {});
   if (!headers.has('Content-Type') && options.body) {
     headers.set('Content-Type', 'application/json');

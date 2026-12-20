@@ -1,6 +1,11 @@
 import { ArrowUp } from 'lucide-react';
 
-export function Footer() {
+interface FooterProps {
+  showReviews: boolean;
+  backendEnabled: boolean;
+}
+
+export function Footer({ showReviews, backendEnabled }: FooterProps) {
   return (
     <footer
       id="about"
@@ -31,20 +36,29 @@ export function Footer() {
             <a href="#articles" className="transition-colors hover:text-[#171717]">
               Articles
             </a>
-            <a href="#department-news" className="transition-colors hover:text-[#171717]">
-              Circulars
-            </a>
-            <a href="#achievements" className="transition-colors hover:text-[#171717]">
-              Honors
-            </a>
-            <a href="#reviews" className="transition-colors hover:text-[#171717]">
-              Reviews
-            </a>
+            {backendEnabled && (
+              <>
+                <a href="#department-news" className="transition-colors hover:text-[#171717]">
+                  Circulars
+                </a>
+                <a href="#achievements" className="transition-colors hover:text-[#171717]">
+                  Honors
+                </a>
+              </>
+            )}
+            {showReviews && (
+              <a href="#reviews" className="transition-colors hover:text-[#171717]">
+                Reviews
+              </a>
+            )}
           </nav>
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-[11px] text-[#666666] sm:flex-row">
-          <span>Department of Computer Science and Engineering · Student &amp; Faculty Desk</span>
+          <div className="flex flex-col items-center gap-1 sm:items-start">
+            <span>Department of Computer Science and Engineering · Student &amp; Faculty Desk</span>
+            <span>Developed by Distrobytez</span>
+          </div>
           <a
             href="#home"
             className="inline-flex items-center gap-1.5 border border-[#D8D3C8] px-3 py-1.5 text-[11px] font-medium uppercase tracking-[0.1em] text-[#171717] transition-colors hover:border-[#171717]"

@@ -1,5 +1,7 @@
 export type ArticleCategory =
   | 'Campus'
+  | 'DAA'
+  | 'Lateral Immersion'
   | 'Technology'
   | 'Perspectives'
   | 'Artificial Intelligence'
@@ -27,7 +29,9 @@ export type EventFilterCategory =
   | 'All'
   | 'Cybersecurity'
   | 'Academic Excellence'
-  | 'Algorithms';
+  | 'Algorithms'
+  | 'Student Engagement'
+  | 'Faculty Engagement';
 
 export type ReviewCategory =
   | 'Event Experience'
@@ -56,7 +60,7 @@ export interface EventReport {
   subtitle: string;
   speaker: string;
   designation: string;
-  participants: number;
+  participants: number | null;
   audience: string;
   location: string;
   accent: string;

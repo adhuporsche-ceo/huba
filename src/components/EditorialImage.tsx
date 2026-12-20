@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { BookOpen } from 'lucide-react';
+import { FullSizeImageLink } from './FullSizeImageLink';
 
 interface EditorialImageProps {
   src: string;
@@ -7,6 +8,7 @@ interface EditorialImageProps {
   fallbackTitle: string;
   className?: string;
   aspectClass?: string;
+  fit?: 'cover' | 'contain';
   draggable?: boolean;
 }
 
@@ -16,6 +18,7 @@ export function EditorialImage({
   fallbackTitle,
   className = '',
   aspectClass = 'aspect-[4/3]',
+  fit = 'cover',
   draggable,
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
@@ -36,16 +39,16 @@ export function EditorialImage({
     );
   }
 
+  const fitClass = fit === 'contain' ? 'object-contain' : 'object-cover';
+
   return (
     <div className={`relative overflow-hidden bg-[#F0EEE8] ${aspectClass} ${className}`}>
-      <img
+      <FullSizeImageLink
         src={src}
         alt={alt}
         draggable={draggable}
-        referrerPolicy="no-referrer"
-        loading="lazy"
         onError={() => setHasError(true)}
-        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+        className={`h-full w-full ${fitClass} transition-transform duration-500 ease-out group-hover:scale-[1.03]`}
       />
     </div>
   );

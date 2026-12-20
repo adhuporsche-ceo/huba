@@ -16,12 +16,14 @@ import type { Article, AuthUser, BlogComment, StudentProfile } from '../types/ed
 import { extractTableOfContents, getRelatedArticles } from '../utils/platform';
 import { fetchBlogComments, postBlogComment, submitContentReport } from '../services/api';
 import { EditorialImage } from './EditorialImage';
+import { FullSizeImageLink } from './FullSizeImageLink';
 
 interface ArticleReaderModalProps {
   article: Article | null;
   allArticles: Article[];
   authors: StudentProfile[];
   currentUser: AuthUser | null;
+  backendEnabled: boolean;
   isLiked: boolean;
   isBookmarked: boolean;
   followingAuthorIds: string[];
@@ -41,6 +43,7 @@ export function ArticleReaderModal({
   allArticles,
   authors,
   currentUser,
+  backendEnabled,
   isLiked,
   isBookmarked,
   followingAuthorIds,
@@ -88,9 +91,13 @@ export function ArticleReaderModal({
     closeButtonRef.current?.focus();
     scrollRef.current?.scrollTo({ top: 0 });
 
-    fetchBlogComments(article.id)
-      .then((res) => setComments(res.comments))
-      .catch(() => setComments([]));
+    if (backendEnabled) {
+      fetchBlogComments(article.id)
+        .then((res) => setComments(res.comments))
+        .catch(() => setComments([]));
+    } else {
+      setComments([]);
+    }
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -100,7 +107,7 @@ export function ArticleReaderModal({
       document.body.style.overflow = previousOverflow;
       document.removeEventListener('keydown', handleKeyDown);
     };
-  }, [article, onClose]);
+  }, [article, backendEnabled, onClose]);
 
   const toc = useMemo(() => (article ? extractTableOfContents(article) : []), [article]);
   const relatedArticles = useMemo(
@@ -301,7 +308,7 @@ export function ArticleReaderModal({
               {typeof article.views === 'number' && ` · ${article.views} views`}
             </p>
 
-            {authorProfile && currentUser?.id !== authorProfile.id && (
+            {backendEnabled && authorProfile && currentUser?.id !== authorProfile.id && (
               <button
                 type="button"
                 onClick={() => {
@@ -341,45 +348,61 @@ export function ArticleReaderModal({
 
           {/* Engagement Bar */}
           <div className="mt-5 flex flex-wrap items-center gap-2 border-y border-[#E8E5DF] py-3">
-            <button
-              type="button"
-              onClick={() => {
-                if (!currentUser) {
-                  onRequireAuth();
-                  return;
-                }
-                onToggleLike(article.id);
-              }}
-              aria-pressed={isLiked}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
-                isLiked
-                  ? 'border-[#171717] bg-[#171717] text-[#FFFEFA]'
-                  : 'border-[#E8E5DF] text-[#525252] hover:border-[#171717] hover:text-[#171717]'
-              }`}
-            >
-              <Heart className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="tabular-nums">Like · {article.likesCount ?? 0}</span>
-            </button>
+            {backendEnabled && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!currentUser) {
+                      onRequireAuth();
+                      return;
+                    }
+                    onToggleLike(article.id);
+                  }}
+                  aria-pressed={isLiked}
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    isLiked
+                      ? 'border-[#171717] bg-[#171717] text-[#FFFEFA]'
+                      : 'border-[#E8E5DF] text-[#525252] hover:border-[#171717] hover:text-[#171717]'
+                  }`}
+                >
+                  <Heart className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span className="tabular-nums">Like · {article.likesCount ?? 0}</span>
+                </button>
 
-            <button
-              type="button"
-              onClick={() => {
-                if (!currentUser) {
-                  onRequireAuth();
-                  return;
-                }
-                onToggleBookmark(article.id);
-              }}
-              aria-pressed={isBookmarked}
-              className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
-                isBookmarked
-                  ? 'border-[#171717] bg-[#171717] text-[#FFFEFA]'
-                  : 'border-[#E8E5DF] text-[#525252] hover:border-[#171717] hover:text-[#171717]'
-              }`}
-            >
-              <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>{isBookmarked ? 'Saved' : 'Bookmark'}</span>
-            </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!currentUser) {
+                      onRequireAuth();
+                      return;
+                    }
+                    onToggleBookmark(article.id);
+                  }}
+                  aria-pressed={isBookmarked}
+                  className={`inline-flex min-h-[38px] items-center gap-1.5 border px-3 py-1.5 text-xs font-medium transition-colors ${
+                    isBookmarked
+                      ? 'border-[#171717] bg-[#171717] text-[#FFFEFA]'
+                      : 'border-[#E8E5DF] text-[#525252] hover:border-[#171717] hover:text-[#171717]'
+                  }`}
+                >
+                  <Bookmark className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{isBookmarked ? 'Saved' : 'Bookmark'}</span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setReportTarget({ type: 'blog', id: article.id });
+                    setShowReportForm((prev) => !prev);
+                  }}
+                  className="ml-auto inline-flex min-h-[38px] items-center gap-1.5 border border-[#E8E5DF] px-3 py-1.5 text-xs text-[#666666] hover:border-[#991B1B] hover:text-[#991B1B]"
+                >
+                  <Flag className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Report</span>
+                </button>
+              </>
+            )}
 
             <button
               type="button"
@@ -389,18 +412,6 @@ export function ArticleReaderModal({
               <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Share</span>
             </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setReportTarget({ type: 'blog', id: article.id });
-                setShowReportForm((prev) => !prev);
-              }}
-              className="ml-auto inline-flex min-h-[38px] items-center gap-1.5 border border-[#E8E5DF] px-3 py-1.5 text-xs text-[#666666] hover:border-[#991B1B] hover:text-[#991B1B]"
-            >
-              <Flag className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Report</span>
-            </button>
           </div>
 
           {shareStatus && (
@@ -408,13 +419,13 @@ export function ArticleReaderModal({
               {shareStatus}
             </p>
           )}
-          {reportStatus && (
+          {backendEnabled && reportStatus && (
             <p className="mt-2 text-xs text-[#4D5E3C]" role="status">
               {reportStatus}
             </p>
           )}
 
-          {showReportForm && (
+          {backendEnabled && showReportForm && (
             <form
               onSubmit={handleReportSubmit}
               className="mt-4 border border-[#E8E5DF] bg-[#FBF9F5] p-4"
@@ -554,10 +565,10 @@ export function ArticleReaderModal({
                 if (block.type === 'image' && block.url) {
                   return (
                     <figure key={block.id || index} className="border border-[#E8E5DF] bg-[#F5F2EA]">
-                      <img
+                      <FullSizeImageLink
                         src={block.url}
                         alt={block.caption || article.title}
-                        className="w-full object-cover"
+                        className="h-auto max-h-[75vh] w-full object-contain"
                       />
                       {block.caption && (
                         <figcaption className="border-t border-[#E8E5DF] px-3 py-2 font-serif text-xs italic text-[#595959]">
@@ -611,7 +622,7 @@ export function ArticleReaderModal({
           </blockquote>
 
           {/* Nested Discussion Thread */}
-          <section aria-labelledby="comments-heading" className="mt-10 border-t border-[#E8E5DF] pt-7">
+          {backendEnabled && <section aria-labelledby="comments-heading" className="mt-10 border-t border-[#E8E5DF] pt-7">
             <div className="flex items-center justify-between gap-2">
               <h3
                 id="comments-heading"
@@ -729,7 +740,7 @@ export function ArticleReaderModal({
                 })
               )}
             </div>
-          </section>
+          </section>}
 
           {/* Related Articles */}
           {relatedArticles.length > 0 && (

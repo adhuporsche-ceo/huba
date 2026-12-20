@@ -14,6 +14,7 @@ import {
   getThumbnailForCategory,
 } from '../utils/platform';
 import { createBlog, updateBlog } from '../services/api';
+import { FullSizeImageLink } from './FullSizeImageLink';
 
 interface BlogStudioModalProps {
   isOpen: boolean;
@@ -360,10 +361,10 @@ export function BlogStudioModal({
               <p className="mt-2 text-xs text-[#666666]">
                 By {currentUser.name} · {currentUser.academicYear}
               </p>
-              <img
+              <FullSizeImageLink
                 src={resolvedThumbnail}
                 alt="Article thumbnail preview"
-                className="mt-5 aspect-[4/3] w-full border border-[#E8E5DF] object-cover"
+                className="mt-5 h-auto max-h-[70vh] w-full border border-[#E8E5DF] object-contain"
               />
               <p className="mt-4 text-sm italic text-[#525252]">{excerpt}</p>
               <div className="mt-6 space-y-4">
@@ -397,11 +398,11 @@ export function BlogStudioModal({
                   }
                   if (blk.type === 'image' && blk.url) {
                     return (
-                      <img
+                      <FullSizeImageLink
                         key={blk.id}
                         src={blk.url}
                         alt={blk.caption || 'Inline figure'}
-                        className="w-full border border-[#E8E5DF]"
+                        className="h-auto max-h-[70vh] w-full border border-[#E8E5DF] object-contain"
                       />
                     );
                   }

@@ -2,6 +2,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useState } from 'react';
 import type { EventFilterCategory, EventReport } from '../types/editorial';
 import { filterEventsByCategory } from '../utils/reviews';
+import { EditorialImage } from './EditorialImage';
 
 interface EventsSectionProps {
   events: EventReport[];
@@ -13,6 +14,8 @@ const EVENT_FILTERS: EventFilterCategory[] = [
   'Cybersecurity',
   'Academic Excellence',
   'Algorithms',
+  'Student Engagement',
+  'Faculty Engagement',
 ];
 
 export function EventsSection({ events, onSelectEvent }: EventsSectionProps) {
@@ -23,7 +26,7 @@ export function EventsSection({ events, onSelectEvent }: EventsSectionProps) {
     <section
       id="event-reports"
       aria-labelledby="event-reports-title"
-      className="mx-auto max-w-6xl scroll-mt-16 border-t border-[#E8E5DF] px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
+      className="mx-auto max-w-6xl scroll-mt-16 border-t border-[#E8E5DF] bg-transparent px-4 py-12 sm:px-6 sm:py-14 lg:px-8"
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
@@ -81,7 +84,7 @@ export function EventsSection({ events, onSelectEvent }: EventsSectionProps) {
         {filteredEvents.map((event) => (
           <article
             key={event.id}
-            className="group relative flex flex-col overflow-hidden border border-[#E8E5DF] bg-[#FBF9F5] p-6 transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#C9C3B8] hover:shadow-[0_14px_34px_rgba(23,23,23,0.06)] sm:p-7"
+            className="group relative flex flex-col overflow-hidden border border-[#E8E5DF] bg-[#FBF9F5]/85 p-6 transition-[transform,border-color,box-shadow] duration-200 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-0.5 hover:border-[#C9C3B8] hover:shadow-[0_14px_34px_rgba(23,23,23,0.06)] sm:p-7"
           >
             <div
               className="absolute inset-x-0 top-0 h-[2px] opacity-85 transition-opacity duration-200 group-hover:opacity-100"
@@ -89,11 +92,23 @@ export function EventsSection({ events, onSelectEvent }: EventsSectionProps) {
               aria-hidden="true"
             />
             <div className="flex items-center justify-between gap-4 text-[11px] font-medium uppercase tracking-[0.14em] text-[#666666]">
-              <span className="font-mono tabular-nums">{event.number} / 04</span>
+              <span className="font-mono tabular-nums">
+                {event.number} / {String(events.length).padStart(2, '0')}
+              </span>
               <span className="text-right" style={{ color: event.accent }}>
                 {event.category}
               </span>
             </div>
+
+            {event.images?.[0] && (
+              <EditorialImage
+                src={event.images[0].src}
+                alt={event.images[0].caption}
+                fallbackTitle={event.title}
+                aspectClass="mt-5 aspect-[3/2]"
+                fit="contain"
+              />
+            )}
 
             <div
               className="my-5 flex h-12 w-12 items-center justify-center rounded-full border font-serif text-xl transition-transform duration-200 group-hover:scale-105"
@@ -127,7 +142,7 @@ export function EventsSection({ events, onSelectEvent }: EventsSectionProps) {
             <div className="mt-6 flex items-center justify-between gap-4 border-t border-[#E8E5DF] pt-5">
               <div>
                 <strong className="block font-serif text-2xl font-normal tabular-nums text-[#171717]">
-                  {event.participants}
+                  {event.participants ?? '—'}
                 </strong>
                 <span className="text-[11px] uppercase tracking-[0.1em] text-[#666666]">
                   Participants

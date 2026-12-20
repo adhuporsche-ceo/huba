@@ -2,6 +2,7 @@ import { ArrowRight, Award, ExternalLink, UserCheck, UserPlus, X } from 'lucide-
 import { useEffect } from 'react';
 import type { Article, AuthUser, StudentAchievement, StudentProfile } from '../types/editorial';
 import { sanitizeExternalUrl } from '../utils/platform';
+import { FullSizeImageLink } from './FullSizeImageLink';
 
 interface AuthorProfileModalProps {
   author: StudentProfile | null;
@@ -68,7 +69,7 @@ export function AuthorProfileModal({
           <div className="flex items-center gap-4">
             <div className="flex h-16 w-16 shrink-0 items-center justify-center border border-[#D8D3C8] bg-[#F5F2EA] font-serif text-2xl text-[#171717]">
               {author.avatarUrl ? (
-                <img
+                <FullSizeImageLink
                   src={author.avatarUrl}
                   alt={author.name}
                   className="h-full w-full object-cover"
